@@ -1,0 +1,81 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 2,
+	"settings": {
+		"appearanceTools": true,
+		"layout": {
+			"contentSize": "760px",
+			"wideSize": "1080px"
+		},
+		"color": {
+			"custom": true,
+			"customGradient": true,
+			"link": true,
+			"defaultPalette": true,
+			"palette": [
+				{
+					"slug": "accent",
+					"color": "#4a63e7",
+					"name": "Accent"
+				},
+				{
+					"slug": "ink",
+					"color": "#161a22",
+					"name": "Ink"
+				},
+				{
+					"slug": "muted",
+					"color": "#555d6b",
+					"name": "Muted"
+				},
+				{
+					"slug": "background",
+					"color": "#e8ebf0",
+					"name": "Background"
+				}
+			]
+		},
+		"typography": {
+			"customFontSize": true,
+			"lineHeight": true,
+			"fontFamilies": [
+				{
+					"slug": "display",
+					"name": "Space Grotesk",
+					"fontFamily": "\"Space Grotesk\", ui-sans-serif, system-ui, sans-serif"
+				},
+				{
+					"slug": "body",
+					"name": "IBM Plex Sans",
+					"fontFamily": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif"
+				},
+				{
+					"slug": "mono",
+					"name": "JetBrains Mono",
+					"fontFamily": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, monospace"
+				}
+			],
+			"fontSizes": [
+				{ "slug": "small", "size": "0.9rem", "name": "Small" },
+				{ "slug": "medium", "size": "1.0625rem", "name": "Medium" },
+				{ "slug": "large", "size": "1.32rem", "name": "Large" },
+				{ "slug": "x-large", "size": "2rem", "name": "Extra Large" }
+			]
+		},
+		"spacing": {
+			"padding": true,
+			"margin": true,
+			"blockGap": true,
+			"units": [ "px", "em", "rem", "vh", "vw", "%" ]
+		}
+	},
+	"styles": {
+		"elements": {
+			"link": {
+				"color": {
+					"text": "var(--accent, #4a63e7)"
+				}
+			}
+		}
+	}
+}

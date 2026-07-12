@@ -3,10 +3,10 @@ Theme Name: Silver Liquid Dev
 Author: Pierre Jochem
 Author URI: https://pierrejochem.wordpress.com/
 Description: A modern developer blog and portfolio theme with a brushed-silver, liquid-glass aesthetic — frosted translucent surfaces, iridescent accents, editor-style code blocks with copy buttons, light/dark mode, and typography tuned for technical writing.
-Version: 1.1.0
-Requires at least: 6.0
-Tested up to: 6.5
-Requires PHP: 7.4
+Version: 1.2.0
+Requires at least: 6.5
+Tested up to: 6.7
+Requires PHP: 8.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: silver-liquid-dev
@@ -159,6 +159,11 @@ h1, h2, h3, h4 {
   letter-spacing: -0.02em;
   color: var(--ink);
   margin: 0 0 0.5em;
+  /* Long, non-breaking titles (e.g. an unbroken 80-char word) must not
+     overflow their container. */
+  overflow-wrap: break-word;
+  word-break: break-word;
+  hyphens: auto;
 }
 
 ::selection { background: var(--accent); color: var(--accent-ink); }
@@ -251,7 +256,48 @@ h1, h2, h3, h4 {
 }
 .nav a:hover, .nav .current-menu-item > a { color: var(--ink); background: var(--accent-soft); }
 .nav ul { list-style: none; display: flex; gap: 0.15rem; margin: 0; padding: 0; }
-.nav .sub-menu { display: none; }
+
+/* Dropdown submenus */
+.nav .menu-item-has-children { position: relative; }
+.nav .menu-item-has-children > a::after {
+  content: "";
+  display: inline-block;
+  width: 0.36em; height: 0.36em;
+  margin-left: 0.4em;
+  vertical-align: middle;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-0.12em) rotate(45deg);
+  opacity: 0.55;
+}
+.nav .sub-menu {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  z-index: 200;
+  display: grid;
+  gap: 0.1rem;
+  min-width: 190px;
+  padding: 0.35rem;
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow), var(--rim);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+}
+.nav .menu-item-has-children:hover > .sub-menu,
+.nav .menu-item-has-children:focus-within > .sub-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.nav .sub-menu .menu-item { display: block; }
+.nav .sub-menu a { display: block; white-space: nowrap; }
 
 .header-tools { display: flex; align-items: center; gap: 0.4rem; }
 
@@ -301,6 +347,23 @@ h1, h2, h3, h4 {
   .primary-nav.open { opacity: 1; transform: translateY(0); pointer-events: auto; }
   .primary-nav ul { flex-direction: column; gap: 0.1rem; }
   .nav a, .nav .menu-item a { padding: 0.7rem 0.8rem; font-size: 1rem; }
+
+  /* On mobile, submenus stack inline (indented) rather than as dropdowns. */
+  .primary-nav .menu-item-has-children > a::after { transform: translateY(-0.12em) rotate(45deg); }
+  .primary-nav .sub-menu {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    min-width: 0;
+    padding: 0 0 0 0.9rem;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .primary-nav .sub-menu a { white-space: normal; }
 }
 
 /* ===========================================================
@@ -589,8 +652,18 @@ h1, h2, h3, h4 {
 .layout-with-sidebar { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: clamp(1.6rem, 4vw, 3rem); align-items: start; }
 @media (max-width: 880px) { .layout-with-sidebar { grid-template-columns: 1fr; } }
 
-.sidebar { position: sticky; top: 90px; display: grid; gap: 1.2rem; }
+.sidebar {
+  position: sticky;
+  top: 90px;
+  display: grid;
+  /* minmax(0, 1fr) keeps wide block-based widgets (e.g. the Search block)
+     from stretching the column past its grid track and over the content. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.2rem;
+  min-width: 0;
+}
 .widget {
+  min-width: 0;
   background: var(--surface);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
@@ -599,6 +672,16 @@ h1, h2, h3, h4 {
   padding: 1.2rem 1.3rem;
   box-shadow: var(--shadow), var(--rim);
 }
+.widget * { max-width: 100%; }
+/* Block widgets (Latest Posts, etc.) lay their lists out with CSS grid; grid
+   items default to min-width:auto (min-content), which a long unbreakable word
+   would blow out. Force them to shrink so the word wraps instead. */
+.widget ul, .widget ol, .widget li { min-width: 0; }
+/* "anywhere" (unlike "break-word") also shrinks min-content, so a single
+   unbreakable word can't stretch the column. Scoped to text-bearing elements
+   so it doesn't break button/label text like the search field. */
+.widget a, .widget li, .widget p, .widget dd, .widget dt,
+.widget h1, .widget h2, .widget h3, .widget h4, .widget-title { overflow-wrap: anywhere; }
 .widget-title { font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); margin: 0 0 0.9rem; letter-spacing: 0.01em; }
 .widget-title::before { content: "// "; color: var(--accent); }
 .widget ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }

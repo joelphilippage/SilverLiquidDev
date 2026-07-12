@@ -1,10 +1,10 @@
 === Silver Liquid Dev ===
 
 Contributors: pierrejochem
-Requires at least: 6.0
-Tested up to: 6.5
-Requires PHP: 7.4
-Stable tag: 1.1.0
+Requires at least: 6.5
+Tested up to: 6.7
+Requires PHP: 8.0
+Stable tag: 1.2.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, portfolio, two-columns, custom-menu, custom-logo, featured-images, translation-ready, full-width-template, block-styles, dark-mode
@@ -26,7 +26,9 @@ Features:
 * Terminal-style front-page hero, topics row, and latest posts
 * Sticky sidebar on blog/archive/search listings
 * Dark code blocks with copy-to-clipboard buttons
-* Custom logo, custom background, primary and footer menus
+* Custom logo, custom background, primary and footer menus (with dropdown submenus)
+* Theme Options in the Customizer: accent color and default color scheme
+* WooCommerce-compatible
 * Responsive, keyboard-accessible, and respects prefers-reduced-motion
 
 == Installation ==
@@ -46,7 +48,8 @@ silver_liquid_dev_social_links filter to add or change links.
 
 = How do I change the accent color or fonts? =
 
-Edit the CSS custom properties at the top of style.css (for example --accent and the
+Set the accent color under Appearance > Customize > Theme Options. For deeper changes,
+edit the CSS custom properties at the top of style.css (for example --accent and the
 --font-* variables).
 
 = Does the theme require any plugins? =
@@ -54,6 +57,17 @@ Edit the CSS custom properties at the top of style.css (for example --accent and
 No. The theme has no required or bundled plugins.
 
 == Changelog ==
+
+= 1.2.0 =
+* Raised requirements to WordPress 6.5+ and PHP 8.0+.
+* Added theme.json for block editor integration (palette, fonts, layout sizes).
+* Added Theme Options in the Customizer: accent color and default color scheme.
+* Added dropdown submenu support (hover and keyboard) in the primary navigation.
+* Added WooCommerce support and product-gallery features.
+* Fixed long, unbreakable titles overflowing the content area and sidebar.
+* Fixed block-based widgets stretching and overlapping the content column.
+* Added a bundled translation template (languages/silver-liquid-dev.pot).
+* Skip link now targets the standard #wp--skip-link--target main region.
 
 = 1.1.0 =
 * New brushed-silver, liquid-glass visual design (frosted surfaces, iridescent accents).
@@ -64,6 +78,9 @@ No. The theme has no required or bundled plugins.
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Now requires WordPress 6.5+ and PHP 8.0+. Adds theme.json, Customizer options, submenus, and WooCommerce support.
 
 = 1.1.0 =
 Refreshed visual design (silver / liquid glass). No breaking changes.

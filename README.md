@@ -71,7 +71,7 @@ WordPress requires. Install it on any site via **Appearance → Themes → Add N
 GitHub Actions workflows live in `.github/workflows/`:
 
 - **CI** (`ci.yml`) — runs on every push / PR to `main`:
-  - PHP syntax lint across PHP 7.4 → 8.3
+  - PHP syntax lint across PHP 8.0 → 8.3
   - WordPress Coding Standards (PHPCS + WPCS, config in `phpcs.xml.dist`) — fails on errors, warnings are advisory
   - Builds the theme zip and verifies it's wrapped in a single `silver-liquid-dev/` folder (uploaded as an artifact)
 - **Release** (`release.yml`) — runs on a `v*` tag: verifies the tag matches the `Version:` header in `style.css`, builds the zip, and publishes a GitHub Release with the zip attached and the matching changelog section as notes.

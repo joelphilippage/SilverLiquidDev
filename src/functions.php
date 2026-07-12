@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'SILVER_LIQUID_DEV_VERSION' ) ) {
-	define( 'SILVER_LIQUID_DEV_VERSION', '1.1.0' );
+	define( 'SILVER_LIQUID_DEV_VERSION', '1.2.0' );
 }
 
 /**
@@ -46,7 +46,15 @@ function silver_liquid_dev_setup() {
 	add_theme_support( 'responsive-embeds' );
 	add_theme_support( 'align-wide' );
 	add_theme_support( 'editor-styles' );
+	add_theme_support( 'wp-block-styles' );
 	add_theme_support( 'custom-background' );
+
+	// WooCommerce: declare compatibility so shops render inside the theme
+	// rather than triggering the "incompatible theme" notice.
+	add_theme_support( 'woocommerce' );
+	add_theme_support( 'wc-product-gallery-zoom' );
+	add_theme_support( 'wc-product-gallery-lightbox' );
+	add_theme_support( 'wc-product-gallery-slider' );
 
 	register_nav_menus(
 		array(
@@ -101,13 +109,17 @@ add_action( 'wp_enqueue_scripts', 'silver_liquid_dev_assets' );
  * Set the data-theme attribute early to prevent a flash of the wrong theme.
  */
 function silver_liquid_dev_color_scheme_script() {
+	$default_scheme = get_theme_mod( 'silver_liquid_dev_default_scheme', 'auto' );
 	?>
 	<script>
 	(function () {
 		try {
+			var setting = <?php echo wp_json_encode( $default_scheme ); ?>;
 			var stored = localStorage.getItem('silver-liquid-dev-theme');
 			var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-			var theme = stored || (prefersDark ? 'dark' : 'light');
+			var fallback = setting === 'light' ? 'light'
+				: (setting === 'dark' ? 'dark' : (prefersDark ? 'dark' : 'light'));
+			var theme = stored || fallback;
 			document.documentElement.setAttribute('data-theme', theme);
 		} catch (e) {}
 	})();
@@ -240,3 +252,8 @@ function silver_liquid_dev_body_classes( $classes ) {
 	return $classes;
 }
 add_filter( 'body_class', 'silver_liquid_dev_body_classes' );
+
+/**
+ * Theme Customizer options (accent color, default color scheme).
+ */
+require get_template_directory() . '/inc/customizer.php';

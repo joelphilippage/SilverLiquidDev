@@ -20,7 +20,7 @@
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 
-<a class="skip-link" href="#main"><?php esc_html_e( 'Skip to content', 'silver-liquid-dev' ); ?></a>
+<a class="skip-link" href="#wp--skip-link--target"><?php esc_html_e( 'Skip to content', 'silver-liquid-dev' ); ?></a>
 
 <div class="site">
 	<header class="site-header">
@@ -47,7 +47,7 @@
 							'theme_location' => 'primary',
 							'container'      => false,
 							'menu_class'     => 'menu',
-							'depth'          => 1,
+							'depth'          => 2,
 							'fallback_cb'    => false,
 						)
 					);
@@ -79,4 +79,4 @@
 		</div>
 	</header>
 
-	<main id="main" class="site-main">
+	<main id="wp--skip-link--target" class="site-main" tabindex="-1">

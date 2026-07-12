@@ -6,7 +6,7 @@
  */
 
 ?>
-	</main><!-- #main -->
+	</main><!-- #wp--skip-link--target -->
 
 	<footer class="site-footer">
 		<div class="wrap footer-inner">
