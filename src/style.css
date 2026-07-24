@@ -2,15 +2,16 @@
 Theme Name: Silver Liquid Dev
 Author: Pierre Jochem
 Author URI: https://pierrejochem.wordpress.com/
+Theme URI: https://github.com/pierrejochem/SilverLiquidDev
 Description: A modern developer blog and portfolio theme with a brushed-silver, liquid-glass aesthetic — frosted translucent surfaces, iridescent accents, editor-style code blocks with copy buttons, light/dark mode, and typography tuned for technical writing.
-Version: 1.2.1
+Version: 1.2.2
 Requires at least: 6.5
 Tested up to: 6.9
 Requires PHP: 8.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: silver-liquid-dev
-Tags: blog, portfolio, two-columns, custom-menu, custom-logo, featured-images, translation-ready, full-width-template, block-styles
+Tags: blog, portfolio, two-columns, custom-menu, custom-logo, custom-header, custom-background, featured-images, translation-ready, full-width-template, block-styles, editor-style
 */
 
 /* ===========================================================
@@ -655,6 +656,71 @@ h1, h2, h3, h4 {
 .post-nav .title { color: var(--ink); font-weight: 500; font-size: 0.96rem; }
 .post-nav .next { text-align: right; }
 @media (max-width: 560px) { .post-nav { grid-template-columns: 1fr; } .post-nav .next { text-align: left; } }
+
+/* ===========================================================
+   WordPress core: alignment, captions, galleries, post markers
+   =========================================================== */
+.alignleft { float: left; margin: 0.3rem 1.5rem 1rem 0; }
+.alignright { float: right; margin: 0.3rem 0 1rem 1.5rem; }
+.aligncenter { display: block; margin-left: auto; margin-right: auto; }
+.prose .alignwide { width: min(100%, var(--maxw)); max-width: none; margin-inline: auto; }
+.prose .alignfull { width: 100vw; max-width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
+
+/* Captions (classic [caption] shortcode + core image block) */
+.wp-caption { max-width: 100%; margin-bottom: 1.4rem; }
+.wp-caption img { display: block; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+.wp-caption-text,
+.gallery-caption,
+figure.wp-block-image figcaption { font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); text-align: center; margin-top: 0.5rem; }
+
+/* Galleries (classic [gallery] shortcode) */
+.gallery { display: grid; grid-template-columns: repeat(var(--gallery-cols, 3), 1fr); gap: 0.8rem; margin: 1.4rem 0; }
+.gallery-columns-1 { --gallery-cols: 1; }
+.gallery-columns-2 { --gallery-cols: 2; }
+.gallery-columns-4 { --gallery-cols: 4; }
+.gallery-columns-5 { --gallery-cols: 5; }
+.gallery-columns-6 { --gallery-cols: 6; }
+.gallery-item { margin: 0; }
+.gallery-item img { border-radius: var(--radius-sm); border: 1px solid var(--border); }
+
+/* Sticky posts and comments by the post author */
+.sticky { position: relative; }
+.card.sticky { border-color: var(--accent); box-shadow: var(--shadow), 0 0 0 1px var(--accent-soft); }
+.card.sticky .card-title::before { content: "\2605 "; color: var(--accent); }
+.bypostauthor { border-left: 3px solid var(--accent); padding-left: 0.9rem; }
+
+/* Custom header image (front page banner) */
+.header-media { margin-top: 1.6rem; }
+.header-image { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--border); }
+
+/* ===========================================================
+   Block styles (register_block_style)
+   =========================================================== */
+.wp-block-group.is-style-glass {
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow), var(--rim);
+  padding: clamp(1.4rem, 4vw, 2.4rem);
+}
+.wp-block-quote.is-style-terminal {
+  border-left: 3px solid var(--accent);
+  background: var(--code-bg);
+  color: var(--code-ink);
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.2rem;
+}
+.wp-block-quote.is-style-terminal cite { color: var(--muted); font-style: normal; }
+.wp-block-button.is-style-ghost .wp-block-button__link {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+.wp-block-button.is-style-ghost .wp-block-button__link:hover { background: var(--accent-soft); }
 
 /* ===========================================================
    Sidebar / widgets

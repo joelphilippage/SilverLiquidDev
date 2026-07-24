@@ -4,10 +4,10 @@ Contributors: pierrejochem
 Requires at least: 6.5
 Tested up to: 6.9
 Requires PHP: 8.0
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Tags: blog, portfolio, two-columns, custom-menu, custom-logo, featured-images, translation-ready, full-width-template, block-styles
+Tags: blog, portfolio, two-columns, custom-menu, custom-logo, custom-header, custom-background, featured-images, translation-ready, full-width-template, block-styles, editor-style
 
 A modern developer blog and portfolio theme with a brushed-silver, liquid-glass aesthetic.
 
@@ -59,6 +59,15 @@ No. The theme has no required or bundled plugins.
 
 == Changelog ==
 
+= 1.2.2 =
+* Added a Theme URI header.
+* Added editor styles (add_editor_style) so the block editor matches the front end.
+* Added custom block styles: Group "Glass panel", Quote "Terminal", Button "Ghost".
+* Added starter block patterns (Call to action, Terminal note) in a "Silver Liquid Dev" category.
+* Added custom header image support, shown as a front-page banner when set.
+* Added the standard WordPress alignment, caption, gallery, sticky, and by-post-author CSS classes.
+* Added the custom-header, custom-background, and editor-style feature tags.
+
 = 1.2.1 =
 * Removed the non-standard "dark-mode" tag from the theme headers.
 * Offset the focused "Skip to content" link below the WordPress admin bar.
@@ -88,6 +97,9 @@ No. The theme has no required or bundled plugins.
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.2.2 =
+Editor styles, block styles/patterns, and custom header support. No breaking changes.
 
 = 1.2.1 =
 Accessibility and theme-review fixes; fonts are now bundled locally. No breaking changes.

@@ -1,0 +1,92 @@
+/*
+ * Silver Liquid Dev — block editor styles.
+ * Loaded via add_editor_style() so editor content matches the front end.
+ * WordPress scopes these rules to .editor-styles-wrapper automatically.
+ */
+@import url("../fonts/fonts.css");
+
+:root {
+	--font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+	--font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+	--ink: #161a22;
+	--muted: #555d6b;
+	--accent: #4a63e7;
+	--accent-soft: rgba(74, 99, 231, 0.14);
+	--border: rgba(120, 134, 158, 0.28);
+	--surface: rgba(255, 255, 255, 0.66);
+	--surface-2: rgba(255, 255, 255, 0.5);
+	--code-bg: #12151d;
+	--code-ink: #e7ecf5;
+	--radius: 16px;
+	--radius-sm: 10px;
+}
+
+.editor-styles-wrapper {
+	font-family: var(--font-body);
+	color: var(--ink);
+	font-size: 1.0625rem;
+	line-height: 1.7;
+}
+
+.editor-styles-wrapper h1,
+.editor-styles-wrapper h2,
+.editor-styles-wrapper h3,
+.editor-styles-wrapper h4 {
+	font-family: var(--font-display);
+	line-height: 1.2;
+}
+
+/* Match the front-end prose heading prefixes. */
+.editor-styles-wrapper h2::before,
+.editor-styles-wrapper h3::before {
+	color: var(--accent);
+	font-weight: 600;
+}
+.editor-styles-wrapper h2::before { content: "# "; }
+.editor-styles-wrapper h3::before { content: "## "; }
+
+.editor-styles-wrapper a { color: var(--accent); text-underline-offset: 3px; }
+
+.editor-styles-wrapper code,
+.editor-styles-wrapper pre,
+.editor-styles-wrapper .wp-block-code { font-family: var(--font-mono); }
+.editor-styles-wrapper pre.wp-block-code,
+.editor-styles-wrapper pre.wp-block-preformatted {
+	background: var(--code-bg);
+	color: var(--code-ink);
+	border-radius: var(--radius-sm);
+	padding: 1rem 1.2rem;
+}
+
+.editor-styles-wrapper blockquote {
+	border-left: 3px solid var(--accent);
+	background: var(--surface-2);
+	border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+	color: var(--muted);
+	font-family: var(--font-mono);
+	font-size: 0.92rem;
+	padding: 0.9rem 1.3rem;
+}
+
+/* Custom block styles, mirrored from the front end. */
+.editor-styles-wrapper .wp-block-group.is-style-glass {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	padding: clamp(1.4rem, 4vw, 2.4rem);
+}
+.editor-styles-wrapper .wp-block-quote.is-style-terminal {
+	border-left: 3px solid var(--accent);
+	background: var(--code-bg);
+	color: var(--code-ink);
+	font-family: var(--font-mono);
+	font-size: 0.92rem;
+	border-radius: var(--radius-sm);
+	padding: 1rem 1.2rem;
+}
+.editor-styles-wrapper .wp-block-button.is-style-ghost .wp-block-button__link {
+	background: transparent;
+	color: var(--accent);
+	border: 1px solid var(--accent);
+}

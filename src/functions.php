@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'SILVER_LIQUID_DEV_VERSION' ) ) {
-	define( 'SILVER_LIQUID_DEV_VERSION', '1.2.1' );
+	define( 'SILVER_LIQUID_DEV_VERSION', '1.2.2' );
 }
 
 /**
@@ -46,8 +46,22 @@ function silver_liquid_dev_setup() {
 	add_theme_support( 'responsive-embeds' );
 	add_theme_support( 'align-wide' );
 	add_theme_support( 'editor-styles' );
+		add_editor_style( 'assets/css/editor-style.css' );
 	add_theme_support( 'wp-block-styles' );
 	add_theme_support( 'custom-background' );
+
+	add_theme_support(
+		'custom-header',
+		array(
+			'default-image' => '',
+			'width'         => 1600,
+			'height'        => 400,
+			'flex-width'    => true,
+			'flex-height'   => true,
+			'header-text'   => false,
+			'video'         => false,
+		)
+	);
 
 	// WooCommerce: declare compatibility so shops render inside the theme
 	// rather than triggering the "incompatible theme" notice.
@@ -268,3 +282,5 @@ add_filter( 'body_class', 'silver_liquid_dev_body_classes' );
  * Theme Customizer options (accent color, default color scheme).
  */
 require get_template_directory() . '/inc/customizer.php';
+require get_template_directory() . '/inc/block-styles.php';
+require get_template_directory() . '/inc/block-patterns.php';

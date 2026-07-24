@@ -7,6 +7,13 @@
 
 get_header();
 
+// Optional custom header banner, shown on the front page only when one is set.
+if ( has_header_image() ) {
+	echo '<div class="header-media wrap">';
+	the_header_image_tag( array( 'class' => 'header-image' ) );
+	echo '</div>';
+}
+
 if ( ! is_home() ) :
 	// A static page is set as the front page — render its content (mirrors page.php).
 	?>
