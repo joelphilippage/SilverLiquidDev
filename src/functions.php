@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'SILVER_LIQUID_DEV_VERSION' ) ) {
-	define( 'SILVER_LIQUID_DEV_VERSION', '1.2.0' );
+	define( 'SILVER_LIQUID_DEV_VERSION', '1.2.1' );
 }
 
 /**
@@ -79,12 +79,12 @@ add_action( 'after_setup_theme', 'silver_liquid_dev_content_width', 0 );
  * Enqueue scripts and styles.
  */
 function silver_liquid_dev_assets() {
-	// Google Fonts: Space Grotesk (display), IBM Plex Sans (body), JetBrains Mono (code).
+	// Self-hosted webfonts: Space Grotesk (display), IBM Plex Sans (body), JetBrains Mono (code).
 	wp_enqueue_style(
 		'silver-liquid-dev-fonts',
-		'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap',
+		get_template_directory_uri() . '/assets/fonts/fonts.css',
 		array(),
-		null // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google Fonts is externally versioned.
+		SILVER_LIQUID_DEV_VERSION
 	);
 
 	wp_enqueue_style( 'silver-liquid-dev-style', get_stylesheet_uri(), array( 'silver-liquid-dev-fonts' ), SILVER_LIQUID_DEV_VERSION );
@@ -161,28 +161,39 @@ function silver_liquid_dev_reading_time( $post_id = null ) {
 
 /**
  * Social profiles used in the hero and footer.
- * Edit the URLs here to point at your own accounts.
+ *
+ * Set the GitHub and NuGet URLs under Appearance > Customize > Theme Options;
+ * an icon is rendered only when its URL is filled in. RSS points at the site's
+ * own feed and is always available.
  *
  * @return array
  */
 function silver_liquid_dev_social_links() {
-	return apply_filters(
-		'silver_liquid_dev_social_links',
-		array(
-			'github' => array(
-				'label' => 'GitHub',
-				'url'   => 'https://github.com/pierrejochem',
-			),
-			'nuget'  => array(
-				'label' => 'NuGet',
-				'url'   => 'https://www.nuget.org/profiles/pierrejochem',
-			),
-			'rss'    => array(
-				'label' => 'RSS',
-				'url'   => get_feed_link(),
-			),
-		)
+	$links = array();
+
+	$github = get_theme_mod( 'silver_liquid_dev_github_url', '' );
+	if ( $github ) {
+		$links['github'] = array(
+			'label' => 'GitHub',
+			'url'   => $github,
+		);
+	}
+
+	$nuget = get_theme_mod( 'silver_liquid_dev_nuget_url', '' );
+	if ( $nuget ) {
+		$links['nuget'] = array(
+			'label' => 'NuGet',
+			'url'   => $nuget,
+		);
+	}
+
+	// The site's own feed — not a third-party profile, so always shown.
+	$links['rss'] = array(
+		'label' => 'RSS',
+		'url'   => get_feed_link(),
 	);
+
+	return apply_filters( 'silver_liquid_dev_social_links', $links );
 }
 
 /**

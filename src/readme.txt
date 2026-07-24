@@ -2,12 +2,12 @@
 
 Contributors: pierrejochem
 Requires at least: 6.5
-Tested up to: 6.7
+Tested up to: 6.9
 Requires PHP: 8.0
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Tags: blog, portfolio, two-columns, custom-menu, custom-logo, featured-images, translation-ready, full-width-template, block-styles, dark-mode
+Tags: blog, portfolio, two-columns, custom-menu, custom-logo, featured-images, translation-ready, full-width-template, block-styles
 
 A modern developer blog and portfolio theme with a brushed-silver, liquid-glass aesthetic.
 
@@ -43,8 +43,9 @@ Features:
 
 = How do I change the social links in the hero and footer? =
 
-Edit the silver_liquid_dev_social_links() function near the top of functions.php, or use the
-silver_liquid_dev_social_links filter to add or change links.
+Go to Appearance > Customize > Theme Options and fill in the GitHub and/or NuGet URLs. Each icon
+is shown only when its URL is set; the RSS link points at your site's own feed automatically.
+Developers can also use the silver_liquid_dev_social_links filter to add or change links.
 
 = How do I change the accent color or fonts? =
 
@@ -57,6 +58,15 @@ edit the CSS custom properties at the top of style.css (for example --accent and
 No. The theme has no required or bundled plugins.
 
 == Changelog ==
+
+= 1.2.1 =
+* Removed the non-standard "dark-mode" tag from the theme headers.
+* Offset the focused "Skip to content" link below the WordPress admin bar.
+* Moved social profile links (GitHub, NuGet) to the Customizer; no author links ship by default.
+* Fixed the header keyboard focus order so the dark-mode toggle is reachable in mobile view.
+* Front page now respects the Settings > Reading option (static page vs. latest posts).
+* Bundled the Space Grotesk, IBM Plex Sans, and JetBrains Mono fonts locally instead of loading them from Google Fonts.
+* Updated "Tested up to" to WordPress 6.9.
 
 = 1.2.0 =
 * Raised requirements to WordPress 6.5+ and PHP 8.0+.
@@ -79,6 +89,9 @@ No. The theme has no required or bundled plugins.
 
 == Upgrade Notice ==
 
+= 1.2.1 =
+Accessibility and theme-review fixes; fonts are now bundled locally. No breaking changes.
+
 = 1.2.0 =
 Now requires WordPress 6.5+ and PHP 8.0+. Adds theme.json, Customizer options, submenus, and WooCommerce support.
 
@@ -87,7 +100,9 @@ Refreshed visual design (silver / liquid glass). No breaking changes.
 
 == Resources ==
 
-Fonts are served from Google Fonts (https://fonts.google.com/) and are not bundled in the theme.
+Fonts are bundled locally in assets/fonts/ (woff2, latin and latin-ext subsets) and self-hosted;
+the theme makes no external font requests. Each is licensed under the SIL Open Font License 1.1,
+a copy of which is included at assets/fonts/LICENSE.txt.
 
 * Space Grotesk — Copyright Florian Karsten, SIL Open Font License 1.1, https://fonts.google.com/specimen/Space+Grotesk
 * IBM Plex Sans — Copyright IBM Corp., SIL Open Font License 1.1, https://fonts.google.com/specimen/IBM+Plex+Sans

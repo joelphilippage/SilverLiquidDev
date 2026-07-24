@@ -6,6 +6,48 @@
  */
 
 get_header();
+
+if ( ! is_home() ) :
+	// A static page is set as the front page — render its content (mirrors page.php).
+	?>
+	<div class="wrap wrap--narrow">
+		<?php
+		while ( have_posts() ) :
+			the_post();
+			?>
+			<article <?php post_class( 'article' ); ?>>
+				<header class="article-header">
+					<h1><?php the_title(); ?></h1>
+				</header>
+
+				<?php if ( has_post_thumbnail() ) : ?>
+					<figure class="featured-media"><?php the_post_thumbnail( 'large' ); ?></figure>
+				<?php endif; ?>
+
+				<div class="prose">
+					<?php
+					the_content();
+					wp_link_pages(
+						array(
+							'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'silver-liquid-dev' ),
+							'after'  => '</div>',
+						)
+					);
+					?>
+				</div>
+			</article>
+
+			<?php
+			if ( comments_open() || get_comments_number() ) {
+				comments_template();
+			}
+		endwhile;
+		?>
+	</div>
+	<?php
+	get_footer();
+	return;
+endif;
 ?>
 
 <section class="hero wrap">

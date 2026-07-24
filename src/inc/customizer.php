@@ -49,6 +49,45 @@ function silver_liquid_dev_customize_register( $wp_customize ) {
 		)
 	);
 
+	// Social profile links (empty by default — the theme ships no author links).
+	$wp_customize->add_setting(
+		'silver_liquid_dev_github_url',
+		array(
+			'default'           => '',
+			'sanitize_callback' => 'esc_url_raw',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		'silver_liquid_dev_github_url',
+		array(
+			'type'        => 'url',
+			'label'       => __( 'GitHub URL', 'silver-liquid-dev' ),
+			'description' => __( 'Your GitHub profile. Leave empty to hide the icon.', 'silver-liquid-dev' ),
+			'section'     => 'silver_liquid_dev_options',
+			'settings'    => 'silver_liquid_dev_github_url',
+		)
+	);
+
+	$wp_customize->add_setting(
+		'silver_liquid_dev_nuget_url',
+		array(
+			'default'           => '',
+			'sanitize_callback' => 'esc_url_raw',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		'silver_liquid_dev_nuget_url',
+		array(
+			'type'        => 'url',
+			'label'       => __( 'NuGet URL', 'silver-liquid-dev' ),
+			'description' => __( 'Your NuGet profile. Leave empty to hide the icon.', 'silver-liquid-dev' ),
+			'section'     => 'silver_liquid_dev_options',
+			'settings'    => 'silver_liquid_dev_nuget_url',
+		)
+	);
+
 	// Default color scheme.
 	$wp_customize->add_setting(
 		'silver_liquid_dev_default_scheme',

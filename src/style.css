@@ -3,14 +3,14 @@ Theme Name: Silver Liquid Dev
 Author: Pierre Jochem
 Author URI: https://pierrejochem.wordpress.com/
 Description: A modern developer blog and portfolio theme with a brushed-silver, liquid-glass aesthetic — frosted translucent surfaces, iridescent accents, editor-style code blocks with copy buttons, light/dark mode, and typography tuned for technical writing.
-Version: 1.2.0
+Version: 1.2.1
 Requires at least: 6.5
-Tested up to: 6.7
+Tested up to: 6.9
 Requires PHP: 8.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: silver-liquid-dev
-Tags: blog, portfolio, two-columns, custom-menu, custom-logo, featured-images, translation-ready, full-width-template, block-styles, dark-mode
+Tags: blog, portfolio, two-columns, custom-menu, custom-logo, featured-images, translation-ready, full-width-template, block-styles
 */
 
 /* ===========================================================
@@ -196,6 +196,12 @@ h1, h2, h3, h4 {
 }
 .skip-link:focus { left: 0; color: var(--bg); }
 
+/* Offset the focused skip link below the WordPress admin bar. */
+.admin-bar .skip-link:focus { top: 32px; }
+@media screen and (max-width: 782px) {
+  .admin-bar .skip-link:focus { top: 46px; }
+}
+
 /* ===========================================================
    Layout
    =========================================================== */
@@ -340,11 +346,12 @@ h1, h2, h3, h4 {
     gap: 0.2rem;
     transform: translateY(-12px);
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
-    transition: opacity 0.18s ease, transform 0.18s ease;
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
     box-shadow: var(--shadow);
   }
-  .primary-nav.open { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .primary-nav.open { opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto; }
   .primary-nav ul { flex-direction: column; gap: 0.1rem; }
   .nav a, .nav .menu-item a { padding: 0.7rem 0.8rem; font-size: 1rem; }
 
@@ -353,7 +360,10 @@ h1, h2, h3, h4 {
   .primary-nav .sub-menu {
     position: static;
     opacity: 1;
-    visibility: visible;
+    /* Follow the parent nav: hidden (and out of tab order) while the menu is
+       closed, visible once it opens. A literal "visible" here would override
+       the collapsed nav and leak submenu links back into keyboard focus. */
+    visibility: inherit;
     transform: none;
     min-width: 0;
     padding: 0 0 0 0.9rem;
