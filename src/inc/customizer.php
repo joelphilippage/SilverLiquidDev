@@ -155,6 +155,35 @@ function turn_da_page_customize_register( $wp_customize ) {
 		)
 	);
 
+	// Content width for pages and single posts.
+	$width_choices = array(
+		'narrow' => __( 'Narrow (comfortable reading width)', 'turn-da-page' ),
+		'wide'   => __( 'Wide (matches the front page)', 'turn-da-page' ),
+	);
+	$width_controls = array(
+		'turn_da_page_page_width' => __( 'Page width', 'turn-da-page' ),
+		'turn_da_page_post_width' => __( 'Post width', 'turn-da-page' ),
+	);
+	foreach ( $width_controls as $setting_id => $label ) {
+		$wp_customize->add_setting(
+			$setting_id,
+			array(
+				'default'           => 'narrow',
+				'sanitize_callback' => 'turn_da_page_sanitize_width',
+				'transport'         => 'refresh',
+			)
+		);
+		$wp_customize->add_control(
+			$setting_id,
+			array(
+				'type'    => 'radio',
+				'label'   => $label,
+				'section' => 'turn_da_page_options',
+				'choices' => $width_choices,
+			)
+		);
+	}
+
 	// Post cards (front page, category/archive pages, blog, search).
 	$wp_customize->add_section(
 		'turn_da_page_cards',
@@ -234,6 +263,16 @@ function turn_da_page_card_option( $key ) {
 	$defaults = turn_da_page_card_defaults();
 	$value    = get_theme_mod( 'turn_da_page_card_' . $key, $defaults[ $key ] );
 	return is_bool( $defaults[ $key ] ) ? (bool) $value : trim( (string) $value );
+}
+
+/**
+ * Sanitize a content-width choice.
+ *
+ * @param string $value Raw value.
+ * @return string
+ */
+function turn_da_page_sanitize_width( $value ) {
+	return in_array( $value, array( 'narrow', 'wide' ), true ) ? $value : 'narrow';
 }
 
 /**

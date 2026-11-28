@@ -15,7 +15,7 @@ if ( ! is_home() ) :
 		echo '</div>';
 	}
 	?>
-	<div class="wrap wrap--narrow">
+	<div class="<?php echo esc_attr( turn_da_page_content_wrap_class() ); ?>">
 		<?php
 		while ( have_posts() ) :
 			the_post();

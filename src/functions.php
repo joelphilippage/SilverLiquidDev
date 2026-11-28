@@ -274,9 +274,37 @@ function turn_da_page_body_classes( $classes ) {
 	if ( is_singular() ) {
 		$classes[] = 'singular';
 	}
+	if ( turn_da_page_is_wide() ) {
+		$classes[] = 'content-wide';
+	}
 	return $classes;
 }
 add_filter( 'body_class', 'turn_da_page_body_classes' );
+
+/**
+ * Whether the current page or single post uses the wide content width
+ * (Appearance > Customize > Theme Options > Page / Post width).
+ *
+ * @return bool
+ */
+function turn_da_page_is_wide() {
+	if ( is_page() ) {
+		return 'wide' === get_theme_mod( 'turn_da_page_page_width', 'narrow' );
+	}
+	if ( is_single() ) {
+		return 'wide' === get_theme_mod( 'turn_da_page_post_width', 'narrow' );
+	}
+	return false;
+}
+
+/**
+ * Container classes for page / single-post content.
+ *
+ * @return string
+ */
+function turn_da_page_content_wrap_class() {
+	return turn_da_page_is_wide() ? 'wrap' : 'wrap wrap--narrow';
+}
 
 /**
  * Theme Customizer options (accent color, default color scheme).

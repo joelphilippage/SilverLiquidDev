@@ -551,6 +551,7 @@ h1, h2, h3, h4 {
 .featured-media { border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 1.8rem; border: 1px solid var(--border); }
 
 .prose { max-width: var(--measure); }
+.content-wide .prose { max-width: none; }
 .prose > * + * { margin-top: 1.15rem; }
 .prose h2 { font-size: 1.55rem; margin-top: 2.2rem; }
 .prose h3 { font-size: 1.25rem; margin-top: 1.8rem; }
