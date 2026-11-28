@@ -24,22 +24,35 @@
 	<header class="site-header">
 		<div class="wrap header-inner">
 			<?php
-			if ( has_custom_logo() ) {
-				the_custom_logo();
-			} else {
-				// Initials from the first letters of up to three words of the site name.
-				$initials = '';
-				foreach ( array_slice( preg_split( '/\s+/', trim( get_bloginfo( 'name' ) ) ), 0, 3 ) as $turn_da_page_word ) {
-					$initials .= mb_strtoupper( mb_substr( $turn_da_page_word, 0, 1 ) );
+			// Brand image: custom logo, else site icon, else initials badge.
+			$turn_da_page_logo_id = get_theme_mod( 'custom_logo' );
+			$turn_da_page_icon    = has_site_icon() ? get_site_icon_url( 96 ) : '';
+			?>
+			<a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
+				<?php
+				if ( $turn_da_page_logo_id ) {
+					echo wp_get_attachment_image(
+						$turn_da_page_logo_id,
+						'full',
+						false,
+						array(
+							'class' => 'brand-image',
+							'alt'   => '',
+						)
+					);
+				} elseif ( $turn_da_page_icon ) {
+					printf( '<img class="brand-image" src="%s" alt="" width="40" height="40">', esc_url( $turn_da_page_icon ) );
+				} else {
+					// Initials from the first letters of up to three words of the site name.
+					$initials = '';
+					foreach ( array_slice( preg_split( '/\s+/', trim( get_bloginfo( 'name' ) ) ), 0, 3 ) as $turn_da_page_word ) {
+						$initials .= mb_strtoupper( mb_substr( $turn_da_page_word, 0, 1 ) );
+					}
+					echo '<span class="brand-mark">' . esc_html( $initials ) . '</span>';
 				}
 				?>
-				<a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
-					<span class="brand-mark"><?php echo esc_html( $initials ); ?></span>
-					<span class="brand-name"><?php bloginfo( 'name' ); ?></span>
-				</a>
-				<?php
-			}
-			?>
+				<span class="brand-name"><?php bloginfo( 'name' ); ?></span>
+			</a>
 
 			<nav class="nav primary-nav" id="primary-nav" aria-label="<?php esc_attr_e( 'Primary', 'turn-da-page' ); ?>">
 				<?php
