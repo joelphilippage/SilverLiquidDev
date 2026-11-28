@@ -2,7 +2,7 @@
 /**
  * Comments template.
  *
- * @package Silver_Liquid_Dev
+ * @package Turn_Da_Page
  */
 
 if ( post_password_required() ) {
@@ -16,7 +16,7 @@ if ( post_password_required() ) {
 			$count = get_comments_number();
 			printf(
 				/* translators: %s: comment count. */
-				esc_html( _n( '%s comment', '%s comments', $count, 'silver-liquid-dev' ) ),
+				esc_html( _n( '%s comment', '%s comments', $count, 'turn-da-page' ) ),
 				esc_html( number_format_i18n( $count ) )
 			);
 			?>
@@ -40,13 +40,13 @@ if ( post_password_required() ) {
 	<?php
 	if ( ! comments_open() && get_comments_number() && post_type_supports( get_post_type(), 'comments' ) ) :
 		?>
-		<p class="no-comments"><?php esc_html_e( 'Comments are closed.', 'silver-liquid-dev' ); ?></p>
+		<p class="no-comments"><?php esc_html_e( 'Comments are closed.', 'turn-da-page' ); ?></p>
 	<?php endif; ?>
 
 	<?php
 	comment_form(
 		array(
-			'title_reply'          => __( 'Leave a reply', 'silver-liquid-dev' ),
+			'title_reply'          => __( 'Leave a reply', 'turn-da-page' ),
 			'class_submit'         => 'submit',
 			'comment_notes_before' => '',
 		)

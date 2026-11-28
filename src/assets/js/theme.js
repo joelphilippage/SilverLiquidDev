@@ -1,5 +1,5 @@
 /**
- * Silver Liquid Dev theme scripts.
+ * Turn Da Page theme scripts.
  * - Dark/light toggle (persisted in localStorage)
  * - Mobile navigation
  * - Copy buttons on code blocks
@@ -7,7 +7,7 @@
 (function () {
 	'use strict';
 
-	var labels = window.silverLiquidDev || { copy: 'Copy', copied: 'Copied' };
+	var labels = window.turnDaPage || { copy: 'Copy', copied: 'Copied' };
 
 	/* ---- Theme toggle ---- */
 	var root = document.documentElement;
@@ -15,7 +15,7 @@
 
 	function applyTheme(theme) {
 		root.setAttribute('data-theme', theme);
-		try { localStorage.setItem('silver-liquid-dev-theme', theme); } catch (e) {}
+		try { localStorage.setItem('turn-da-page-theme', theme); } catch (e) {}
 	}
 
 	if (toggle) {

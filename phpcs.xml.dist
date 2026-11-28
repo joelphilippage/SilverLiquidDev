@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
-<ruleset name="Silver Liquid Dev">
-	<description>WordPress coding standards for the Silver Liquid Dev theme.</description>
+<ruleset name="Turn Da Page">
+	<description>WordPress coding standards for the Turn Da Page theme.</description>
 
 	<!-- Scan the theme source only. -->
 	<file>src</file>
@@ -18,7 +18,7 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="silver-liquid-dev"/>
+				<element value="turn-da-page"/>
 			</property>
 		</properties>
 	</rule>
@@ -26,9 +26,9 @@
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
 		<properties>
 			<property name="prefixes" type="array">
-				<element value="silver_liquid_dev"/>
-				<element value="SILVER_LIQUID_DEV"/>
-				<element value="silverLiquidDev"/>
+				<element value="turn_da_page"/>
+				<element value="TURN_DA_PAGE"/>
+				<element value="turnDaPage"/>
 			</property>
 		</properties>
 		<!-- Template files run in the global scope; their loop/local iterator

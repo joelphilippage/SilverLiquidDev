@@ -2,7 +2,7 @@
 /**
  * Single post template.
  *
- * @package Silver_Liquid_Dev
+ * @package Turn_Da_Page
  */
 
 get_header();

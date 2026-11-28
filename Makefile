@@ -1,7 +1,7 @@
-## Silver Liquid Dev — WordPress theme dev environment
+## Turn Da Page — WordPress theme dev environment
 # Theme source lives in src/, live-mounted into a local WordPress container.
 
-THEME      := silver-liquid-dev
+THEME      := turn-da-page
 SRC        := src
 DIST       := dist
 WP_PORT    ?= 8080
@@ -28,7 +28,7 @@ setup: ## Install WordPress + activate the theme (run once after first 'up')
 	@until $(WP) core is-installed >/dev/null 2>&1 || \
 		$(WP) core install \
 			--url="$(URL)" \
-			--title="Silver Liquid Dev (dev)" \
+			--title="Turn Da Page (dev)" \
 			--admin_user=admin \
 			--admin_password=admin \
 			--admin_email=dev@example.com \
@@ -94,7 +94,7 @@ phpcbf: ## Auto-fix coding-standard issues where possible
 	docker run --rm -v "$(CURDIR):/work" -w /tmp composer:2 sh -c '$(PHPCS_SETUP) && cd /work && /tmp/vendor/bin/phpcbf'
 
 .PHONY: zip
-zip: ## Build distributable theme zip in dist/ (wrapped in a silver-liquid-dev/ folder)
+zip: ## Build distributable theme zip in dist/ (wrapped in a turn-da-page/ folder)
 	@mkdir -p $(DIST)
 	@rm -f $(DIST)/$(THEME).zip
 	@rm -rf $(DIST)/$(THEME)

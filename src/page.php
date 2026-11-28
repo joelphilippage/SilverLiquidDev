@@ -2,7 +2,7 @@
 /**
  * Page template.
  *
- * @package Silver_Liquid_Dev
+ * @package Turn_Da_Page
  */
 
 get_header();
@@ -15,9 +15,6 @@ get_header();
 		?>
 		<article <?php post_class( 'article' ); ?>>
 			<header class="article-header">
-				<span class="eyebrow" style="font-family:var(--font-mono);font-size:.82rem;color:var(--muted);">
-					<?php echo esc_html( '~/' . sanitize_title( get_the_title() ) ); ?>
-				</span>
 				<h1><?php the_title(); ?></h1>
 			</header>
 
@@ -30,7 +27,7 @@ get_header();
 				the_content();
 				wp_link_pages(
 					array(
-						'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'silver-liquid-dev' ),
+						'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'turn-da-page' ),
 						'after'  => '</div>',
 					)
 				);

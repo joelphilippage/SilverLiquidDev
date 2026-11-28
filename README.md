@@ -1,26 +1,32 @@
-# Silver Liquid Dev
+# Turn Da Page
 
-A modern WordPress theme for a developer's blog and portfolio — a brushed-silver,
-**liquid-glass** aesthetic with frosted translucent surfaces, iridescent accents, a
-terminal-inspired hero, editor-style code blocks with copy buttons, and full light/dark mode.
+A clean, modern WordPress theme for an independent video game studio, with frosted
+**liquid-glass** surfaces, bold orange call-to-action buttons, a key-art hero, and full
+light/dark mode.
+
+Forked from [Silver Liquid Dev](https://github.com/pierrejochem/SilverLiquidDev) by Pierre Jochem
+(GPLv2+). The fork removes the terminal hero and code-style decoration and replaces the silver
+buttons with orange.
 
 This repository contains the theme source (`src/`) plus a Dockerized local WordPress dev
 environment driven by a `Makefile`.
 
+> The screenshots below are from the original theme and still show the terminal hero.
+
 | Light | Dark |
 |-------|------|
-| ![Silver Liquid Dev — light mode](frontend-light.png) | ![Silver Liquid Dev — dark mode](frontend-dark.png) |
+| ![Light mode](frontend-light.png) | ![Dark mode](frontend-dark.png) |
 
 ## Features
 
-- Brushed-silver / liquid-glass surfaces (`backdrop-filter`) with a reduced-transparency fallback
+- Liquid-glass surfaces (`backdrop-filter`) with a reduced-transparency fallback
 - Light & dark mode — follows the OS, header toggle, choice remembered (no flash on load)
-- Terminal-style front-page hero, topics row, and latest-posts list
-- Sticky sidebar on blog / archive / search listings
-- Dark code blocks with one-click copy buttons
+- Front-page hero with studio name, tagline, orange CTA, and key art (Customizer header image)
+- Topics row and latest-news list
+- Sticky sidebar on news / archive / search listings
+- Dark code blocks with one-click copy buttons (for real code in posts)
 - Custom logo, custom background, primary + footer menus
 - Responsive, keyboard-accessible, respects `prefers-reduced-motion`
-- Passes the WordPress.org [Theme Review required checklist](https://make.wordpress.org/themes/handbook/review/required/)
 
 ## Requirements
 
@@ -63,7 +69,7 @@ Override the port with `WP_PORT`, e.g. `WP_PORT=9000 make up`.
 make zip
 ```
 
-Produces `dist/silver-liquid-dev.zip`, wrapped in a top-level `silver-liquid-dev/` folder as
+Produces `dist/turn-da-page.zip`, wrapped in a top-level `turn-da-page/` folder as
 WordPress requires. Install it on any site via **Appearance → Themes → Add New → Upload Theme**.
 
 ## Continuous integration
@@ -73,7 +79,7 @@ GitHub Actions workflows live in `.github/workflows/`:
 - **CI** (`ci.yml`) — runs on every push / PR to `main`:
   - PHP syntax lint across PHP 8.0 → 8.3
   - WordPress Coding Standards (PHPCS + WPCS, config in `phpcs.xml.dist`) — fails on errors, warnings are advisory
-  - Builds the theme zip and verifies it's wrapped in a single `silver-liquid-dev/` folder (uploaded as an artifact)
+  - Builds the theme zip and verifies it's wrapped in a single `turn-da-page/` folder (uploaded as an artifact)
 - **Release** (`release.yml`) — runs on a `v*` tag: verifies the tag matches the `Version:` header in `style.css`, builds the zip, and publishes a GitHub Release with the zip attached and the matching changelog section as notes.
 
 **Dependabot** (`.github/dependabot.yml`) opens weekly grouped PRs for GitHub Actions and the Docker image tags in `docker-compose.yml`.
@@ -89,7 +95,7 @@ git tag v1.1.0 && git push origin v1.1.0
 ```
 .
 ├── src/                     # the theme (live-mounted in dev)
-│   ├── style.css            # theme header + full design system (silver / liquid glass)
+│   ├── style.css            # theme header + full design system (liquid glass)
 │   ├── functions.php        # setup, enqueue, menus, widgets, helpers
 │   ├── *.php                # templates (header, footer, front-page, single, archive, …)
 │   ├── template-parts/      # content cards + single body + empty state

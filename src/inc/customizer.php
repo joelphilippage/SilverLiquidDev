@@ -6,7 +6,7 @@
  * color-scheme choice. Both settings are sanitized and drive CSS custom
  * properties printed in the document head.
  *
- * @package Silver_Liquid_Dev
+ * @package Turn_Da_Page
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -18,18 +18,18 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @param WP_Customize_Manager $wp_customize Customizer manager instance.
  */
-function silver_liquid_dev_customize_register( $wp_customize ) {
+function turn_da_page_customize_register( $wp_customize ) {
 	$wp_customize->add_section(
-		'silver_liquid_dev_options',
+		'turn_da_page_options',
 		array(
-			'title'    => __( 'Theme Options', 'silver-liquid-dev' ),
+			'title'    => __( 'Theme Options', 'turn-da-page' ),
 			'priority' => 30,
 		)
 	);
 
 	// Accent color.
 	$wp_customize->add_setting(
-		'silver_liquid_dev_accent_color',
+		'turn_da_page_accent_color',
 		array(
 			'default'           => '',
 			'sanitize_callback' => 'sanitize_hex_color',
@@ -39,19 +39,19 @@ function silver_liquid_dev_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		new WP_Customize_Color_Control(
 			$wp_customize,
-			'silver_liquid_dev_accent_color',
+			'turn_da_page_accent_color',
 			array(
-				'label'       => __( 'Accent color', 'silver-liquid-dev' ),
-				'description' => __( 'Overrides the iridescent accent used for links, pills, and highlights. Leave empty for the theme default.', 'silver-liquid-dev' ),
-				'section'     => 'silver_liquid_dev_options',
-				'settings'    => 'silver_liquid_dev_accent_color',
+				'label'       => __( 'Accent color', 'turn-da-page' ),
+				'description' => __( 'Overrides the iridescent accent used for links, pills, and highlights. Leave empty for the theme default.', 'turn-da-page' ),
+				'section'     => 'turn_da_page_options',
+				'settings'    => 'turn_da_page_accent_color',
 			)
 		)
 	);
 
 	// Social profile links (empty by default — the theme ships no author links).
 	$wp_customize->add_setting(
-		'silver_liquid_dev_github_url',
+		'turn_da_page_github_url',
 		array(
 			'default'           => '',
 			'sanitize_callback' => 'esc_url_raw',
@@ -59,18 +59,18 @@ function silver_liquid_dev_customize_register( $wp_customize ) {
 		)
 	);
 	$wp_customize->add_control(
-		'silver_liquid_dev_github_url',
+		'turn_da_page_github_url',
 		array(
 			'type'        => 'url',
-			'label'       => __( 'GitHub URL', 'silver-liquid-dev' ),
-			'description' => __( 'Your GitHub profile. Leave empty to hide the icon.', 'silver-liquid-dev' ),
-			'section'     => 'silver_liquid_dev_options',
-			'settings'    => 'silver_liquid_dev_github_url',
+			'label'       => __( 'GitHub URL', 'turn-da-page' ),
+			'description' => __( 'Your GitHub profile. Leave empty to hide the icon.', 'turn-da-page' ),
+			'section'     => 'turn_da_page_options',
+			'settings'    => 'turn_da_page_github_url',
 		)
 	);
 
 	$wp_customize->add_setting(
-		'silver_liquid_dev_nuget_url',
+		'turn_da_page_nuget_url',
 		array(
 			'default'           => '',
 			'sanitize_callback' => 'esc_url_raw',
@@ -78,41 +78,41 @@ function silver_liquid_dev_customize_register( $wp_customize ) {
 		)
 	);
 	$wp_customize->add_control(
-		'silver_liquid_dev_nuget_url',
+		'turn_da_page_nuget_url',
 		array(
 			'type'        => 'url',
-			'label'       => __( 'NuGet URL', 'silver-liquid-dev' ),
-			'description' => __( 'Your NuGet profile. Leave empty to hide the icon.', 'silver-liquid-dev' ),
-			'section'     => 'silver_liquid_dev_options',
-			'settings'    => 'silver_liquid_dev_nuget_url',
+			'label'       => __( 'NuGet URL', 'turn-da-page' ),
+			'description' => __( 'Your NuGet profile. Leave empty to hide the icon.', 'turn-da-page' ),
+			'section'     => 'turn_da_page_options',
+			'settings'    => 'turn_da_page_nuget_url',
 		)
 	);
 
 	// Default color scheme.
 	$wp_customize->add_setting(
-		'silver_liquid_dev_default_scheme',
+		'turn_da_page_default_scheme',
 		array(
 			'default'           => 'auto',
-			'sanitize_callback' => 'silver_liquid_dev_sanitize_scheme',
+			'sanitize_callback' => 'turn_da_page_sanitize_scheme',
 			'transport'         => 'refresh',
 		)
 	);
 	$wp_customize->add_control(
-		'silver_liquid_dev_default_scheme',
+		'turn_da_page_default_scheme',
 		array(
 			'type'        => 'radio',
-			'label'       => __( 'Default color scheme', 'silver-liquid-dev' ),
-			'description' => __( 'The scheme shown to first-time visitors. Visitors can still toggle, and their choice is remembered.', 'silver-liquid-dev' ),
-			'section'     => 'silver_liquid_dev_options',
+			'label'       => __( 'Default color scheme', 'turn-da-page' ),
+			'description' => __( 'The scheme shown to first-time visitors. Visitors can still toggle, and their choice is remembered.', 'turn-da-page' ),
+			'section'     => 'turn_da_page_options',
 			'choices'     => array(
-				'auto'  => __( 'Follow the visitor\'s system setting', 'silver-liquid-dev' ),
-				'light' => __( 'Light', 'silver-liquid-dev' ),
-				'dark'  => __( 'Dark', 'silver-liquid-dev' ),
+				'auto'  => __( 'Follow the visitor\'s system setting', 'turn-da-page' ),
+				'light' => __( 'Light', 'turn-da-page' ),
+				'dark'  => __( 'Dark', 'turn-da-page' ),
 			),
 		)
 	);
 }
-add_action( 'customize_register', 'silver_liquid_dev_customize_register' );
+add_action( 'customize_register', 'turn_da_page_customize_register' );
 
 /**
  * Sanitize the color-scheme choice against the allowed set.
@@ -120,7 +120,7 @@ add_action( 'customize_register', 'silver_liquid_dev_customize_register' );
  * @param string $value Raw value.
  * @return string
  */
-function silver_liquid_dev_sanitize_scheme( $value ) {
+function turn_da_page_sanitize_scheme( $value ) {
 	$allowed = array( 'auto', 'light', 'dark' );
 	return in_array( $value, $allowed, true ) ? $value : 'auto';
 }
@@ -131,7 +131,7 @@ function silver_liquid_dev_sanitize_scheme( $value ) {
  * @param string $hex Hex color (#rgb or #rrggbb).
  * @return string|null Comma-separated channels, or null if invalid.
  */
-function silver_liquid_dev_hex_to_rgb( $hex ) {
+function turn_da_page_hex_to_rgb( $hex ) {
 	$hex = ltrim( (string) $hex, '#' );
 	if ( 3 === strlen( $hex ) ) {
 		$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
@@ -150,13 +150,13 @@ function silver_liquid_dev_hex_to_rgb( $hex ) {
 /**
  * Print the accent-color override in the document head.
  */
-function silver_liquid_dev_customize_css() {
-	$accent = sanitize_hex_color( get_theme_mod( 'silver_liquid_dev_accent_color', '' ) );
+function turn_da_page_customize_css() {
+	$accent = sanitize_hex_color( get_theme_mod( 'turn_da_page_accent_color', '' ) );
 	if ( ! $accent ) {
 		return;
 	}
 
-	$rgb  = silver_liquid_dev_hex_to_rgb( $accent );
+	$rgb  = turn_da_page_hex_to_rgb( $accent );
 	$soft = $rgb ? 'rgba(' . $rgb . ', 0.16)' : $accent;
 
 	$css = sprintf(
@@ -165,6 +165,6 @@ function silver_liquid_dev_customize_css() {
 		$soft
 	);
 
-	printf( "<style id=\"silver-liquid-dev-customize\">%s</style>\n", wp_strip_all_tags( $css ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Values are sanitized hex / derived rgba.
+	printf( "<style id=\"turn-da-page-customize\">%s</style>\n", wp_strip_all_tags( $css ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Values are sanitized hex / derived rgba.
 }
-add_action( 'wp_head', 'silver_liquid_dev_customize_css', 20 );
+add_action( 'wp_head', 'turn_da_page_customize_css', 20 );

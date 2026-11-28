@@ -51,7 +51,7 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
         with:
-          name: Silver Liquid Dev ${{ steps.ver.outputs.tag }}
+          name: Turn Da Page ${{ steps.ver.outputs.tag }}
           body: ${{ steps.notes.outputs.notes }}
-          files: dist/silver-liquid-dev.zip
+          files: dist/turn-da-page.zip
           fail_on_unmatched_files: true

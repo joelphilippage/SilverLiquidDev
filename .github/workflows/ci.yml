@@ -65,15 +65,15 @@ jobs:
         run: make zip
       - name: Verify zip is wrapped in a single theme folder
         run: |
-          test -f dist/silver-liquid-dev.zip
-          top="$(unzip -Z1 dist/silver-liquid-dev.zip | head -1)"
+          test -f dist/turn-da-page.zip
+          top="$(unzip -Z1 dist/turn-da-page.zip | head -1)"
           echo "Top-level entry: $top"
-          test "$top" = "silver-liquid-dev/"
-          unzip -l dist/silver-liquid-dev.zip | grep -q "silver-liquid-dev/style.css"
-          unzip -l dist/silver-liquid-dev.zip | grep -q "silver-liquid-dev/readme.txt"
+          test "$top" = "turn-da-page/"
+          unzip -l dist/turn-da-page.zip | grep -q "turn-da-page/style.css"
+          unzip -l dist/turn-da-page.zip | grep -q "turn-da-page/readme.txt"
       - name: Upload artifact
         uses: actions/upload-artifact@v7
         with:
-          name: silver-liquid-dev-zip
-          path: dist/silver-liquid-dev.zip
+          name: turn-da-page-zip
+          path: dist/turn-da-page.zip
           if-no-files-found: error

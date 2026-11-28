@@ -2,7 +2,7 @@
 /**
  * Main index / blog listing.
  *
- * @package Silver_Liquid_Dev
+ * @package Turn_Da_Page
  */
 
 get_header();
@@ -10,17 +10,17 @@ get_header();
 
 <div class="wrap">
 	<header class="page-hero">
-		<span class="eyebrow"><?php esc_html_e( 'cat ~/blog', 'silver-liquid-dev' ); ?></span>
+		<span class="eyebrow"><?php esc_html_e( 'News', 'turn-da-page' ); ?></span>
 		<h1>
 			<?php
 			if ( is_home() && ! is_front_page() ) {
 				single_post_title();
 			} else {
-				esc_html_e( 'Blog', 'silver-liquid-dev' );
+				esc_html_e( 'Blog', 'turn-da-page' );
 			}
 			?>
 		</h1>
-		<p><?php esc_html_e( 'Notes, snippets, and small tools from day-to-day development.', 'silver-liquid-dev' ); ?></p>
+		<p><?php esc_html_e( 'News, devlogs, and behind-the-scenes updates from the studio.', 'turn-da-page' ); ?></p>
 	</header>
 
 	<div class="layout-with-sidebar">

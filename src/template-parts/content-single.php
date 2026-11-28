@@ -2,18 +2,18 @@
 /**
  * Single post content.
  *
- * @package Silver_Liquid_Dev
+ * @package Turn_Da_Page
  */
 
 ?>
 <article <?php post_class( 'article' ); ?>>
 	<header class="article-header">
 		<div class="article-meta">
-			<?php silver_liquid_dev_primary_category(); ?>
+			<?php turn_da_page_primary_category(); ?>
 			<span class="sep" aria-hidden="true">·</span>
 			<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date( 'F j, Y' ) ); ?></time>
 			<span class="sep" aria-hidden="true">·</span>
-			<span><?php echo esc_html( silver_liquid_dev_reading_time() ); ?> <?php esc_html_e( 'min read', 'silver-liquid-dev' ); ?></span>
+			<span><?php echo esc_html( turn_da_page_reading_time() ); ?> <?php esc_html_e( 'min read', 'turn-da-page' ); ?></span>
 		</div>
 		<h1><?php the_title(); ?></h1>
 	</header>
@@ -30,7 +30,7 @@
 
 		wp_link_pages(
 			array(
-				'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'silver-liquid-dev' ),
+				'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'turn-da-page' ),
 				'after'  => '</div>',
 			)
 		);
@@ -54,10 +54,10 @@ $prev_post = get_previous_post();
 $next_post = get_next_post();
 if ( $prev_post || $next_post ) :
 	?>
-	<nav class="post-nav" aria-label="<?php esc_attr_e( 'Post navigation', 'silver-liquid-dev' ); ?>">
+	<nav class="post-nav" aria-label="<?php esc_attr_e( 'Post navigation', 'turn-da-page' ); ?>">
 		<?php if ( $prev_post ) : ?>
 			<a class="prev" href="<?php echo esc_url( get_permalink( $prev_post ) ); ?>">
-				<span class="label">← <?php esc_html_e( 'Previous', 'silver-liquid-dev' ); ?></span>
+				<span class="label">← <?php esc_html_e( 'Previous', 'turn-da-page' ); ?></span>
 				<span class="title"><?php echo esc_html( get_the_title( $prev_post ) ); ?></span>
 			</a>
 		<?php else : ?>
@@ -66,7 +66,7 @@ if ( $prev_post || $next_post ) :
 
 		<?php if ( $next_post ) : ?>
 			<a class="next" href="<?php echo esc_url( get_permalink( $next_post ) ); ?>">
-				<span class="label"><?php esc_html_e( 'Next', 'silver-liquid-dev' ); ?> →</span>
+				<span class="label"><?php esc_html_e( 'Next', 'turn-da-page' ); ?> →</span>
 				<span class="title"><?php echo esc_html( get_the_title( $next_post ) ); ?></span>
 			</a>
 		<?php endif; ?>

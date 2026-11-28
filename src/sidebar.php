@@ -2,22 +2,22 @@
 /**
  * Sidebar with a sensible fallback when no widgets are configured.
  *
- * @package Silver_Liquid_Dev
+ * @package Turn_Da_Page
  */
 
 ?>
-<aside class="sidebar" aria-label="<?php esc_attr_e( 'Sidebar', 'silver-liquid-dev' ); ?>">
+<aside class="sidebar" aria-label="<?php esc_attr_e( 'Sidebar', 'turn-da-page' ); ?>">
 	<?php if ( is_active_sidebar( 'sidebar-1' ) ) : ?>
 		<?php dynamic_sidebar( 'sidebar-1' ); ?>
 	<?php else : ?>
 
 		<section class="widget">
-			<h2 class="widget-title"><?php esc_html_e( 'search', 'silver-liquid-dev' ); ?></h2>
+			<h2 class="widget-title"><?php esc_html_e( 'Search', 'turn-da-page' ); ?></h2>
 			<?php get_search_form(); ?>
 		</section>
 
 		<section class="widget">
-			<h2 class="widget-title"><?php esc_html_e( 'recent posts', 'silver-liquid-dev' ); ?></h2>
+			<h2 class="widget-title"><?php esc_html_e( 'Recent posts', 'turn-da-page' ); ?></h2>
 			<ul>
 				<?php
 				$recent = wp_get_recent_posts(
@@ -38,7 +38,7 @@
 		</section>
 
 		<section class="widget">
-			<h2 class="widget-title"><?php esc_html_e( 'topics', 'silver-liquid-dev' ); ?></h2>
+			<h2 class="widget-title"><?php esc_html_e( 'Topics', 'turn-da-page' ); ?></h2>
 			<div class="tagcloud">
 				<?php
 				$cats = get_categories(

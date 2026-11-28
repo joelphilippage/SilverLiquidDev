@@ -2,7 +2,7 @@
 /**
  * Archive template (categories, tags, dates, author).
  *
- * @package Silver_Liquid_Dev
+ * @package Turn_Da_Page
  */
 
 get_header();
@@ -13,13 +13,13 @@ get_header();
 		<span class="eyebrow">
 			<?php
 			if ( is_category() ) {
-				esc_html_e( 'grep -r ~/posts', 'silver-liquid-dev' );
+				esc_html_e( 'Category', 'turn-da-page' );
 			} elseif ( is_tag() ) {
-				esc_html_e( 'find . -tag', 'silver-liquid-dev' );
+				esc_html_e( 'Tag', 'turn-da-page' );
 			} elseif ( is_author() ) {
-				esc_html_e( 'whois author', 'silver-liquid-dev' );
+				esc_html_e( 'Author', 'turn-da-page' );
 			} else {
-				esc_html_e( 'ls -lt archive/', 'silver-liquid-dev' );
+				esc_html_e( 'Archive', 'turn-da-page' );
 			}
 			?>
 		</span>

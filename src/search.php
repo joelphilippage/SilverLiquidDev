@@ -2,7 +2,7 @@
 /**
  * Search results template.
  *
- * @package Silver_Liquid_Dev
+ * @package Turn_Da_Page
  */
 
 get_header();
@@ -10,11 +10,11 @@ get_header();
 
 <div class="wrap">
 	<header class="page-hero">
-		<span class="eyebrow"><?php esc_html_e( 'grep', 'silver-liquid-dev' ); ?> "<?php echo esc_html( get_search_query() ); ?>"</span>
+		<span class="eyebrow"><?php esc_html_e( 'Search', 'turn-da-page' ); ?></span>
 		<h1>
 			<?php
 			/* translators: %s: search query. */
-			printf( esc_html__( 'Results for “%s”', 'silver-liquid-dev' ), esc_html( get_search_query() ) );
+			printf( esc_html__( 'Results for “%s”', 'turn-da-page' ), esc_html( get_search_query() ) );
 			?>
 		</h1>
 		<p>
@@ -22,7 +22,7 @@ get_header();
 			global $wp_query;
 			printf(
 				/* translators: %d: number of results. */
-				esc_html( _n( '%d match found.', '%d matches found.', (int) $wp_query->found_posts, 'silver-liquid-dev' ) ),
+				esc_html( _n( '%d match found.', '%d matches found.', (int) $wp_query->found_posts, 'turn-da-page' ) ),
 				(int) $wp_query->found_posts
 			);
 			?>

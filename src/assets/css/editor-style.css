@@ -1,5 +1,5 @@
 /*
- * Silver Liquid Dev — block editor styles.
+ * Turn Da Page — block editor styles.
  * Loaded via add_editor_style() so editor content matches the front end.
  * WordPress scopes these rules to .editor-styles-wrapper automatically.
  */
@@ -37,15 +37,6 @@
 	line-height: 1.2;
 }
 
-/* Match the front-end prose heading prefixes. */
-.editor-styles-wrapper h2::before,
-.editor-styles-wrapper h3::before {
-	color: var(--accent);
-	font-weight: 600;
-}
-.editor-styles-wrapper h2::before { content: "# "; }
-.editor-styles-wrapper h3::before { content: "## "; }
-
 .editor-styles-wrapper a { color: var(--accent); text-underline-offset: 3px; }
 
 .editor-styles-wrapper code,
@@ -64,8 +55,7 @@
 	background: var(--surface-2);
 	border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 	color: var(--muted);
-	font-family: var(--font-mono);
-	font-size: 0.92rem;
+	font-style: italic;
 	padding: 0.9rem 1.3rem;
 }
 
@@ -75,15 +65,6 @@
 	border: 1px solid var(--border);
 	border-radius: var(--radius);
 	padding: clamp(1.4rem, 4vw, 2.4rem);
-}
-.editor-styles-wrapper .wp-block-quote.is-style-terminal {
-	border-left: 3px solid var(--accent);
-	background: var(--code-bg);
-	color: var(--code-ink);
-	font-family: var(--font-mono);
-	font-size: 0.92rem;
-	border-radius: var(--radius-sm);
-	padding: 1rem 1.2rem;
 }
 .editor-styles-wrapper .wp-block-button.is-style-ghost .wp-block-button__link {
 	background: transparent;

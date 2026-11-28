@@ -1,9 +1,8 @@
-# Copyright (C) 2026 Pierre Jochem
+# Copyright (C) 2026 Joel Page
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Silver Liquid Dev 1.2.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/silver-liquid-dev\n"
+"Project-Id-Version: Turn Da Page 1.0.0\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -12,11 +11,11 @@ msgstr ""
 "POT-Creation-Date: 2026-07-12T14:15:48+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: silver-liquid-dev\n"
+"X-Domain: turn-da-page\n"
 
 #. Theme Name of the theme
 #: style.css
-msgid "Silver Liquid Dev"
+msgid "Turn Da Page"
 msgstr ""
 
 #. Description of the theme

@@ -2,20 +2,18 @@
 /**
  * Front page template.
  *
- * @package Silver_Liquid_Dev
+ * @package Turn_Da_Page
  */
 
 get_header();
 
-// Optional custom header banner, shown on the front page only when one is set.
-if ( has_header_image() ) {
-	echo '<div class="header-media wrap">';
-	the_header_image_tag( array( 'class' => 'header-image' ) );
-	echo '</div>';
-}
-
 if ( ! is_home() ) :
 	// A static page is set as the front page — render its content (mirrors page.php).
+	if ( has_header_image() ) {
+		echo '<div class="header-media wrap">';
+		the_header_image_tag( array( 'class' => 'header-image' ) );
+		echo '</div>';
+	}
 	?>
 	<div class="wrap wrap--narrow">
 		<?php
@@ -36,7 +34,7 @@ if ( ! is_home() ) :
 					the_content();
 					wp_link_pages(
 						array(
-							'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'silver-liquid-dev' ),
+							'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'turn-da-page' ),
 							'after'  => '</div>',
 						)
 					);
@@ -58,7 +56,7 @@ endif;
 ?>
 
 <section class="hero wrap">
-	<div class="intro-grid">
+	<div class="intro-grid<?php echo has_header_image() ? '' : ' intro-grid--single'; ?>">
 		<div class="hero-copy">
 			<?php
 			$display_name = get_bloginfo( 'name' );
@@ -69,19 +67,19 @@ endif;
 				<?php
 				echo $tagline
 					? esc_html( $tagline )
-					: esc_html__( 'Developer writing about networking, cross-platform tooling, and the APIs that hold systems together — C#, Python, Java, and the occasional Cordova plugin.', 'silver-liquid-dev' );
+					: esc_html__( 'An independent game studio. News, devlogs, and updates on what we are making.', 'turn-da-page' );
 				?>
 			</p>
 			<div class="hero-actions">
 				<a class="btn btn--primary" href="#latest">
-					<?php esc_html_e( 'Read the blog', 'silver-liquid-dev' ); ?> <?php echo silver_liquid_dev_icon( 'arrow' ); // phpcs:ignore ?>
+					<?php esc_html_e( 'Latest news', 'turn-da-page' ); ?> <?php echo turn_da_page_icon( 'arrow' ); // phpcs:ignore ?>
 				</a>
 				<?php
-				$social = silver_liquid_dev_social_links();
+				$social = turn_da_page_social_links();
 				if ( isset( $social['github'] ) ) :
 					?>
 					<a class="btn" href="<?php echo esc_url( $social['github']['url'] ); ?>" target="_blank" rel="noopener">
-						<?php echo silver_liquid_dev_icon( 'github' ); // phpcs:ignore ?> GitHub
+						<?php echo turn_da_page_icon( 'github' ); // phpcs:ignore ?> GitHub
 					</a>
 					<?php
 				endif;
@@ -89,28 +87,11 @@ endif;
 			</div>
 		</div>
 
-		<div class="hero-visual" aria-hidden="true">
-			<div class="terminal">
-				<div class="terminal-bar">
-					<span class="terminal-dot"></span>
-					<span class="terminal-dot"></span>
-					<span class="terminal-dot"></span>
-					<span class="terminal-title">~/pierre — zsh</span>
-				</div>
-				<div class="terminal-body">
-					<span class="ln"><span class="prompt">pierre@dev</span>:<span class="path">~</span>$ <span class="cmd">whoami</span></span>
-					<span class="ln out">developer · sysadmin · API tinkerer</span>
-					<span class="ln"><span class="prompt">pierre@dev</span>:<span class="path">~</span>$ <span class="cmd">cat stack.txt</span></span>
-					<span class="ln out">C# · Python · Java · JavaScript</span>
-					<span class="ln out">Ubuntu · Windows · networking</span>
-					<span class="ln"><span class="prompt">pierre@dev</span>:<span class="path">~</span>$ <span class="cmd">ls ~/posts | tail -3</span></span>
-					<span class="ln out">port-forwarding-netsh.md</span>
-					<span class="ln out">ubuntu-landscape-client.md</span>
-					<span class="ln out">sharepoint-python-lib.md</span>
-					<span class="ln"><span class="prompt">pierre@dev</span>:<span class="path">~</span>$ <span class="cursor"></span></span>
-				</div>
+		<?php if ( has_header_image() ) : ?>
+			<div class="hero-visual">
+				<?php the_header_image_tag( array( 'class' => 'header-image' ) ); ?>
 			</div>
-		</div>
+		<?php endif; ?>
 	</div>
 </section>
 
@@ -126,10 +107,10 @@ $cats = get_categories(
 );
 if ( ! empty( $cats ) ) :
 	?>
-	<section class="section wrap" aria-label="<?php esc_attr_e( 'Topics', 'silver-liquid-dev' ); ?>">
+	<section class="section wrap" aria-label="<?php esc_attr_e( 'Topics', 'turn-da-page' ); ?>">
 		<div class="section-head">
 			<div>
-				<span class="eyebrow"><?php esc_html_e( 'ls topics/', 'silver-liquid-dev' ); ?></span>
+				<h2><?php esc_html_e( 'Topics', 'turn-da-page' ); ?></h2>
 			</div>
 		</div>
 		<div class="stack-tags">
@@ -147,11 +128,11 @@ endif;
 <section class="section wrap" id="latest">
 	<div class="section-head">
 		<div>
-			<span class="eyebrow"><?php esc_html_e( 'tail -n 6 posts/', 'silver-liquid-dev' ); ?></span>
-			<h2><?php esc_html_e( 'Latest writing', 'silver-liquid-dev' ); ?></h2>
+			<span class="eyebrow"><?php esc_html_e( 'Updates', 'turn-da-page' ); ?></span>
+			<h2><?php esc_html_e( 'Latest news', 'turn-da-page' ); ?></h2>
 		</div>
 		<a class="section-link" href="<?php echo esc_url( get_permalink( get_option( 'page_for_posts' ) ) ? get_permalink( get_option( 'page_for_posts' ) ) : home_url( '/' ) ); ?>">
-			<?php esc_html_e( 'all posts →', 'silver-liquid-dev' ); ?>
+			<?php esc_html_e( 'All posts →', 'turn-da-page' ); ?>
 		</a>
 	</div>
 

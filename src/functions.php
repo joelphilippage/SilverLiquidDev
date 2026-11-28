@@ -1,23 +1,23 @@
 <?php
 /**
- * Silver Liquid Dev theme functions.
+ * Turn Da Page theme functions.
  *
- * @package Silver_Liquid_Dev
+ * @package Turn_Da_Page
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! defined( 'SILVER_LIQUID_DEV_VERSION' ) ) {
-	define( 'SILVER_LIQUID_DEV_VERSION', '1.2.2' );
+if ( ! defined( 'TURN_DA_PAGE_VERSION' ) ) {
+	define( 'TURN_DA_PAGE_VERSION', '1.0.0' );
 }
 
 /**
  * Theme setup.
  */
-function silver_liquid_dev_setup() {
-	load_theme_textdomain( 'silver-liquid-dev', get_template_directory() . '/languages' );
+function turn_da_page_setup() {
+	load_theme_textdomain( 'turn-da-page', get_template_directory() . '/languages' );
 
 	add_theme_support( 'automatic-feed-links' );
 	add_theme_support( 'title-tag' );
@@ -72,44 +72,44 @@ function silver_liquid_dev_setup() {
 
 	register_nav_menus(
 		array(
-			'primary' => __( 'Primary Menu', 'silver-liquid-dev' ),
-			'footer'  => __( 'Footer Menu', 'silver-liquid-dev' ),
+			'primary' => __( 'Primary Menu', 'turn-da-page' ),
+			'footer'  => __( 'Footer Menu', 'turn-da-page' ),
 		)
 	);
 
-	add_image_size( 'silver-liquid-dev-card', 800, 480, true );
+	add_image_size( 'turn-da-page-card', 800, 480, true );
 }
-add_action( 'after_setup_theme', 'silver_liquid_dev_setup' );
+add_action( 'after_setup_theme', 'turn_da_page_setup' );
 
 /**
  * Content width.
  */
-function silver_liquid_dev_content_width() {
+function turn_da_page_content_width() {
 	$GLOBALS['content_width'] = 760;
 }
-add_action( 'after_setup_theme', 'silver_liquid_dev_content_width', 0 );
+add_action( 'after_setup_theme', 'turn_da_page_content_width', 0 );
 
 /**
  * Enqueue scripts and styles.
  */
-function silver_liquid_dev_assets() {
+function turn_da_page_assets() {
 	// Self-hosted webfonts: Space Grotesk (display), IBM Plex Sans (body), JetBrains Mono (code).
 	wp_enqueue_style(
-		'silver-liquid-dev-fonts',
+		'turn-da-page-fonts',
 		get_template_directory_uri() . '/assets/fonts/fonts.css',
 		array(),
-		SILVER_LIQUID_DEV_VERSION
+		TURN_DA_PAGE_VERSION
 	);
 
-	wp_enqueue_style( 'silver-liquid-dev-style', get_stylesheet_uri(), array( 'silver-liquid-dev-fonts' ), SILVER_LIQUID_DEV_VERSION );
+	wp_enqueue_style( 'turn-da-page-style', get_stylesheet_uri(), array( 'turn-da-page-fonts' ), TURN_DA_PAGE_VERSION );
 
-	wp_enqueue_script( 'silver-liquid-dev-theme', get_template_directory_uri() . '/assets/js/theme.js', array(), SILVER_LIQUID_DEV_VERSION, true );
+	wp_enqueue_script( 'turn-da-page-theme', get_template_directory_uri() . '/assets/js/theme.js', array(), TURN_DA_PAGE_VERSION, true );
 	wp_localize_script(
-		'silver-liquid-dev-theme',
-		'silverLiquidDev',
+		'turn-da-page-theme',
+		'turnDaPage',
 		array(
-			'copy'   => __( 'Copy', 'silver-liquid-dev' ),
-			'copied' => __( 'Copied', 'silver-liquid-dev' ),
+			'copy'   => __( 'Copy', 'turn-da-page' ),
+			'copied' => __( 'Copied', 'turn-da-page' ),
 		)
 	);
 
@@ -117,19 +117,19 @@ function silver_liquid_dev_assets() {
 		wp_enqueue_script( 'comment-reply' );
 	}
 }
-add_action( 'wp_enqueue_scripts', 'silver_liquid_dev_assets' );
+add_action( 'wp_enqueue_scripts', 'turn_da_page_assets' );
 
 /**
  * Set the data-theme attribute early to prevent a flash of the wrong theme.
  */
-function silver_liquid_dev_color_scheme_script() {
-	$default_scheme = get_theme_mod( 'silver_liquid_dev_default_scheme', 'auto' );
+function turn_da_page_color_scheme_script() {
+	$default_scheme = get_theme_mod( 'turn_da_page_default_scheme', 'auto' );
 	?>
 	<script>
 	(function () {
 		try {
 			var setting = <?php echo wp_json_encode( $default_scheme ); ?>;
-			var stored = localStorage.getItem('silver-liquid-dev-theme');
+			var stored = localStorage.getItem('turn-da-page-theme');
 			var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 			var fallback = setting === 'light' ? 'light'
 				: (setting === 'dark' ? 'dark' : (prefersDark ? 'dark' : 'light'));
@@ -140,17 +140,17 @@ function silver_liquid_dev_color_scheme_script() {
 	</script>
 	<?php
 }
-add_action( 'wp_head', 'silver_liquid_dev_color_scheme_script', 1 );
+add_action( 'wp_head', 'turn_da_page_color_scheme_script', 1 );
 
 /**
  * Register widget areas.
  */
-function silver_liquid_dev_widgets_init() {
+function turn_da_page_widgets_init() {
 	register_sidebar(
 		array(
-			'name'          => __( 'Blog Sidebar', 'silver-liquid-dev' ),
+			'name'          => __( 'Blog Sidebar', 'turn-da-page' ),
 			'id'            => 'sidebar-1',
-			'description'   => __( 'Shown alongside the blog and archive listings.', 'silver-liquid-dev' ),
+			'description'   => __( 'Shown alongside the blog and archive listings.', 'turn-da-page' ),
 			'before_widget' => '<section id="%1$s" class="widget %2$s">',
 			'after_widget'  => '</section>',
 			'before_title'  => '<h2 class="widget-title">',
@@ -158,7 +158,7 @@ function silver_liquid_dev_widgets_init() {
 		)
 	);
 }
-add_action( 'widgets_init', 'silver_liquid_dev_widgets_init' );
+add_action( 'widgets_init', 'turn_da_page_widgets_init' );
 
 /**
  * Estimated reading time in minutes.
@@ -166,7 +166,7 @@ add_action( 'widgets_init', 'silver_liquid_dev_widgets_init' );
  * @param int|null $post_id Post ID.
  * @return int
  */
-function silver_liquid_dev_reading_time( $post_id = null ) {
+function turn_da_page_reading_time( $post_id = null ) {
 	$post_id = $post_id ? $post_id : get_the_ID();
 	$content = get_post_field( 'post_content', $post_id );
 	$words   = str_word_count( wp_strip_all_tags( $content ) );
@@ -182,10 +182,10 @@ function silver_liquid_dev_reading_time( $post_id = null ) {
  *
  * @return array
  */
-function silver_liquid_dev_social_links() {
+function turn_da_page_social_links() {
 	$links = array();
 
-	$github = get_theme_mod( 'silver_liquid_dev_github_url', '' );
+	$github = get_theme_mod( 'turn_da_page_github_url', '' );
 	if ( $github ) {
 		$links['github'] = array(
 			'label' => 'GitHub',
@@ -193,7 +193,7 @@ function silver_liquid_dev_social_links() {
 		);
 	}
 
-	$nuget = get_theme_mod( 'silver_liquid_dev_nuget_url', '' );
+	$nuget = get_theme_mod( 'turn_da_page_nuget_url', '' );
 	if ( $nuget ) {
 		$links['nuget'] = array(
 			'label' => 'NuGet',
@@ -207,7 +207,7 @@ function silver_liquid_dev_social_links() {
 		'url'   => get_feed_link(),
 	);
 
-	return apply_filters( 'silver_liquid_dev_social_links', $links );
+	return apply_filters( 'turn_da_page_social_links', $links );
 }
 
 /**
@@ -216,7 +216,7 @@ function silver_liquid_dev_social_links() {
  * @param string $name Icon key.
  * @return string
  */
-function silver_liquid_dev_icon( $name ) {
+function turn_da_page_icon( $name ) {
 	$icons = array(
 		'github' => '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>',
 		'nuget'  => '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.4 9.6a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2zM9 6.2a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM12 1.2 4.2 5.7A4 4 0 0 0 2.2 9.2v5.6a4 4 0 0 0 2 3.5l7.8 4.5a4 4 0 0 0 4 0l7.8-4.5a4 4 0 0 0 2-3.5V9.2a4 4 0 0 0-2-3.5L16 1.2a4 4 0 0 0-4 0z" opacity=".18"/><circle cx="9" cy="8" r="2.4"/><circle cx="16.6" cy="12.4" r="3.4"/></svg>',
@@ -235,7 +235,7 @@ function silver_liquid_dev_icon( $name ) {
 /**
  * Render the post category as a pill (first category only, for cards).
  */
-function silver_liquid_dev_primary_category() {
+function turn_da_page_primary_category() {
 	$cats = get_the_category();
 	if ( empty( $cats ) ) {
 		return;
@@ -251,18 +251,18 @@ function silver_liquid_dev_primary_category() {
 /**
  * Trim the excerpt "read more" string.
  */
-function silver_liquid_dev_excerpt_more() {
+function turn_da_page_excerpt_more() {
 	return '…';
 }
-add_filter( 'excerpt_more', 'silver_liquid_dev_excerpt_more' );
+add_filter( 'excerpt_more', 'turn_da_page_excerpt_more' );
 
 /**
  * Slightly longer excerpts read better in cards.
  */
-function silver_liquid_dev_excerpt_length() {
+function turn_da_page_excerpt_length() {
 	return 28;
 }
-add_filter( 'excerpt_length', 'silver_liquid_dev_excerpt_length' );
+add_filter( 'excerpt_length', 'turn_da_page_excerpt_length' );
 
 /**
  * Add a class to <pre> blocks so the JS copy button can attach reliably.
@@ -270,13 +270,13 @@ add_filter( 'excerpt_length', 'silver_liquid_dev_excerpt_length' );
  * @param array $classes Body classes.
  * @return array
  */
-function silver_liquid_dev_body_classes( $classes ) {
+function turn_da_page_body_classes( $classes ) {
 	if ( is_singular() ) {
 		$classes[] = 'singular';
 	}
 	return $classes;
 }
-add_filter( 'body_class', 'silver_liquid_dev_body_classes' );
+add_filter( 'body_class', 'turn_da_page_body_classes' );
 
 /**
  * Theme Customizer options (accent color, default color scheme).

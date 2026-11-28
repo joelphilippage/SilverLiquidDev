@@ -19,6 +19,11 @@
 					"name": "Accent"
 				},
 				{
+					"slug": "button-orange",
+					"color": "#ea580c",
+					"name": "Button Orange"
+				},
+				{
 					"slug": "ink",
 					"color": "#161a22",
 					"name": "Ink"
