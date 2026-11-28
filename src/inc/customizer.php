@@ -111,8 +111,95 @@ function turn_da_page_customize_register( $wp_customize ) {
 			),
 		)
 	);
+
+	// Front page: which category the latest-posts section lists.
+	$category_choices = array( 0 => __( 'All categories', 'turn-da-page' ) );
+	foreach ( get_categories( array( 'hide_empty' => false ) ) as $category ) {
+		$category_choices[ $category->term_id ] = $category->name;
+	}
+
+	$wp_customize->add_setting(
+		'turn_da_page_front_category',
+		array(
+			'default'           => 0,
+			'sanitize_callback' => 'absint',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		'turn_da_page_front_category',
+		array(
+			'type'        => 'select',
+			'label'       => __( 'Front page posts category', 'turn-da-page' ),
+			'description' => __( 'Only posts in this category are listed on the front page (e.g. Games).', 'turn-da-page' ),
+			'section'     => 'turn_da_page_options',
+			'choices'     => $category_choices,
+		)
+	);
+
+	$wp_customize->add_setting(
+		'turn_da_page_front_heading',
+		array(
+			'default'           => '',
+			'sanitize_callback' => 'sanitize_text_field',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		'turn_da_page_front_heading',
+		array(
+			'type'        => 'text',
+			'label'       => __( 'Front page posts heading', 'turn-da-page' ),
+			'description' => __( 'Heading for that section and the hero button. Leave empty for "Latest [category]" or "Latest news".', 'turn-da-page' ),
+			'section'     => 'turn_da_page_options',
+		)
+	);
 }
 add_action( 'customize_register', 'turn_da_page_customize_register' );
+
+/**
+ * Settings for the front page's latest-posts section.
+ *
+ * @return array {
+ *     @type int    $cat       Category ID to list, or 0 for all posts.
+ *     @type string $heading   Section heading (also the hero button label).
+ *     @type string $link      URL for the "view all" link.
+ *     @type string $link_text Label for the "view all" link.
+ * }
+ */
+function turn_da_page_front_section() {
+	$cat      = absint( get_theme_mod( 'turn_da_page_front_category', 0 ) );
+	$category = $cat ? get_category( $cat ) : null;
+	if ( ! $category || is_wp_error( $category ) ) {
+		$cat      = 0;
+		$category = null;
+	}
+
+	$heading = trim( (string) get_theme_mod( 'turn_da_page_front_heading', '' ) );
+	if ( '' === $heading ) {
+		$heading = $category
+			/* translators: %s: category name. */
+			? sprintf( __( 'Latest %s', 'turn-da-page' ), $category->name )
+			: __( 'Latest news', 'turn-da-page' );
+	}
+
+	if ( $category ) {
+		$link = get_category_link( $category );
+		/* translators: %s: category name. */
+		$link_text = sprintf( __( 'All %s →', 'turn-da-page' ), $category->name );
+	} else {
+		$posts_page = get_option( 'page_for_posts' );
+		$link       = $posts_page ? get_permalink( $posts_page ) : home_url( '/' );
+		$link_text  = __( 'All posts →', 'turn-da-page' );
+	}
+
+	return array(
+		'cat'       => $cat,
+		'heading'   => $heading,
+		'link'      => $link,
+		'link_text' => $link_text,
+	);
+}
 
 /**
  * Sanitize the color-scheme choice against the allowed set.

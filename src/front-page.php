@@ -71,8 +71,9 @@ endif;
 				?>
 			</p>
 			<div class="hero-actions">
+				<?php $front_section = turn_da_page_front_section(); ?>
 				<a class="btn btn--primary" href="#latest">
-					<?php esc_html_e( 'Latest news', 'turn-da-page' ); ?> <?php echo turn_da_page_icon( 'arrow' ); // phpcs:ignore ?>
+					<?php echo esc_html( $front_section['heading'] ); ?> <?php echo turn_da_page_icon( 'arrow' ); // phpcs:ignore ?>
 				</a>
 				<?php
 				$social = turn_da_page_social_links();
@@ -129,22 +130,24 @@ endif;
 	<div class="section-head">
 		<div>
 			<span class="eyebrow"><?php esc_html_e( 'Updates', 'turn-da-page' ); ?></span>
-			<h2><?php esc_html_e( 'Latest news', 'turn-da-page' ); ?></h2>
+			<h2><?php echo esc_html( $front_section['heading'] ); ?></h2>
 		</div>
-		<a class="section-link" href="<?php echo esc_url( get_permalink( get_option( 'page_for_posts' ) ) ? get_permalink( get_option( 'page_for_posts' ) ) : home_url( '/' ) ); ?>">
-			<?php esc_html_e( 'All posts →', 'turn-da-page' ); ?>
+		<a class="section-link" href="<?php echo esc_url( $front_section['link'] ); ?>">
+			<?php echo esc_html( $front_section['link_text'] ); ?>
 		</a>
 	</div>
 
 	<div class="post-list">
 		<?php
-		$latest = new WP_Query(
-			array(
-				'post_type'           => 'post',
-				'posts_per_page'      => 6,
-				'ignore_sticky_posts' => true,
-			)
+		$latest_args = array(
+			'post_type'           => 'post',
+			'posts_per_page'      => 6,
+			'ignore_sticky_posts' => true,
 		);
+		if ( $front_section['cat'] ) {
+			$latest_args['cat'] = $front_section['cat'];
+		}
+		$latest = new WP_Query( $latest_args );
 
 		if ( $latest->have_posts() ) :
 			while ( $latest->have_posts() ) :
