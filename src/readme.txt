@@ -4,7 +4,7 @@ Contributors: joelpage
 Requires at least: 6.5
 Tested up to: 6.9
 Requires PHP: 8.0
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, portfolio, two-columns, custom-menu, custom-logo, custom-header, custom-background, featured-images, translation-ready, full-width-template, block-styles, editor-style
@@ -64,6 +64,13 @@ button color is the --btn-primary custom property at the top of style.css.
 No. The theme has no required or bundled plugins.
 
 == Changelog ==
+
+= 1.1.0 =
+* Header shows the custom logo or Site Icon next to the site name.
+* Theme Options: choose the category and heading for the front-page posts section.
+* Post Cards options: featured image (fills the card height), category, date, reading time, and link text.
+* Theme Options: Page width and Post width (narrow or wide).
+* Stylesheet and script URLs now change whenever the files change, so browsers don't keep an old cached copy after an update.
 
 = 1.0.0 =
 * Forked from Silver Liquid Dev 1.2.2 and renamed to Turn Da Page.

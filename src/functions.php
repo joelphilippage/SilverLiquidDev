@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'TURN_DA_PAGE_VERSION' ) ) {
-	define( 'TURN_DA_PAGE_VERSION', '1.0.0' );
+	define( 'TURN_DA_PAGE_VERSION', '1.1.0' );
 }
 
 /**
@@ -90,6 +90,17 @@ function turn_da_page_content_width() {
 add_action( 'after_setup_theme', 'turn_da_page_content_width', 0 );
 
 /**
+ * Cache-busting version for a theme file: theme version plus file mtime.
+ *
+ * @param string $relative_path Path relative to the theme directory.
+ * @return string
+ */
+function turn_da_page_asset_version( $relative_path ) {
+	$mtime = @filemtime( get_template_directory() . '/' . $relative_path ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+	return $mtime ? TURN_DA_PAGE_VERSION . '.' . $mtime : TURN_DA_PAGE_VERSION;
+}
+
+/**
  * Enqueue scripts and styles.
  */
 function turn_da_page_assets() {
@@ -101,9 +112,11 @@ function turn_da_page_assets() {
 		TURN_DA_PAGE_VERSION
 	);
 
-	wp_enqueue_style( 'turn-da-page-style', get_stylesheet_uri(), array( 'turn-da-page-fonts' ), TURN_DA_PAGE_VERSION );
+	// Version the stylesheet and script by file modification time so browsers
+	// and caches pick up changes as soon as an updated theme is uploaded.
+	wp_enqueue_style( 'turn-da-page-style', get_stylesheet_uri(), array( 'turn-da-page-fonts' ), turn_da_page_asset_version( 'style.css' ) );
 
-	wp_enqueue_script( 'turn-da-page-theme', get_template_directory_uri() . '/assets/js/theme.js', array(), TURN_DA_PAGE_VERSION, true );
+	wp_enqueue_script( 'turn-da-page-theme', get_template_directory_uri() . '/assets/js/theme.js', array(), turn_da_page_asset_version( 'assets/js/theme.js' ), true );
 	wp_localize_script(
 		'turn-da-page-theme',
 		'turnDaPage',
