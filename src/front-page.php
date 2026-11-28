@@ -70,22 +70,25 @@ endif;
 					: esc_html__( 'An independent game studio. News, devlogs, and updates on what we are making.', 'turn-da-page' );
 				?>
 			</p>
-			<div class="hero-actions">
-				<?php $front_section = turn_da_page_front_section(); ?>
-				<a class="btn btn--primary" href="#latest">
-					<?php echo esc_html( $front_section['heading'] ); ?> <?php echo turn_da_page_icon( 'arrow' ); // phpcs:ignore ?>
-				</a>
-				<?php
-				$social = turn_da_page_social_links();
-				if ( isset( $social['github'] ) ) :
-					?>
-					<a class="btn" href="<?php echo esc_url( $social['github']['url'] ); ?>" target="_blank" rel="noopener">
-						<?php echo turn_da_page_icon( 'github' ); // phpcs:ignore ?> GitHub
-					</a>
-					<?php
-				endif;
+			<?php
+			$front_section = turn_da_page_front_section();
+			$show_hero_btn = (bool) get_theme_mod( 'turn_da_page_front_show_hero_button', false );
+			$social        = turn_da_page_social_links();
+			if ( $show_hero_btn || isset( $social['github'] ) ) :
 				?>
-			</div>
+				<div class="hero-actions">
+					<?php if ( $show_hero_btn ) : ?>
+						<a class="btn btn--primary" href="#latest">
+							<?php echo esc_html( $front_section['heading'] ); ?> <?php echo turn_da_page_icon( 'arrow' ); // phpcs:ignore ?>
+						</a>
+					<?php endif; ?>
+					<?php if ( isset( $social['github'] ) ) : ?>
+						<a class="btn" href="<?php echo esc_url( $social['github']['url'] ); ?>" target="_blank" rel="noopener">
+							<?php echo turn_da_page_icon( 'github' ); // phpcs:ignore ?> GitHub
+						</a>
+					<?php endif; ?>
+				</div>
+			<?php endif; ?>
 		</div>
 
 		<?php if ( has_header_image() ) : ?>
@@ -97,8 +100,8 @@ endif;
 </section>
 
 <?php
-// Stack tags built from the most-used categories.
-$cats = get_categories(
+// Topics row (category tags), optional under Theme Options.
+$cats = ! get_theme_mod( 'turn_da_page_front_show_topics', false ) ? array() : get_categories(
 	array(
 		'orderby'    => 'count',
 		'order'      => 'DESC',
@@ -129,12 +132,8 @@ endif;
 <section class="section wrap" id="latest">
 	<div class="section-head">
 		<div>
-			<span class="eyebrow"><?php esc_html_e( 'Updates', 'turn-da-page' ); ?></span>
 			<h2><?php echo esc_html( $front_section['heading'] ); ?></h2>
 		</div>
-		<a class="section-link" href="<?php echo esc_url( $front_section['link'] ); ?>">
-			<?php echo esc_html( $front_section['link_text'] ); ?>
-		</a>
 	</div>
 
 	<div class="post-list">
@@ -159,6 +158,12 @@ endif;
 			get_template_part( 'template-parts/content', 'none' );
 		endif;
 		?>
+	</div>
+
+	<div class="section-more">
+		<a class="btn btn--primary" href="<?php echo esc_url( $front_section['link'] ); ?>">
+			<?php echo esc_html( $front_section['link_text'] ); ?> <?php echo turn_da_page_icon( 'arrow' ); // phpcs:ignore ?>
+		</a>
 	</div>
 </section>
 

@@ -429,6 +429,7 @@ h1, h2, h3, h4 {
    =========================================================== */
 .section { padding-block: clamp(2rem, 5vw, 3.2rem); }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.6rem; flex-wrap: wrap; }
+.section-more { display: flex; justify-content: center; margin-top: 1.8rem; }
 .eyebrow {
   font-family: var(--font-body);
   font-size: 0.75rem;

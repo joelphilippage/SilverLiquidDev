@@ -203,6 +203,30 @@ function turn_da_page_customize_register( $wp_customize ) {
 		);
 	}
 
+	// Optional front-page extras.
+	$front_toggles = array(
+		'turn_da_page_front_show_hero_button' => __( 'Show a button in the hero that jumps to the posts section', 'turn-da-page' ),
+		'turn_da_page_front_show_topics'      => __( 'Show the Topics row (category tags) on the front page', 'turn-da-page' ),
+	);
+	foreach ( $front_toggles as $setting_id => $label ) {
+		$wp_customize->add_setting(
+			$setting_id,
+			array(
+				'default'           => false,
+				'sanitize_callback' => 'turn_da_page_sanitize_checkbox',
+				'transport'         => 'refresh',
+			)
+		);
+		$wp_customize->add_control(
+			$setting_id,
+			array(
+				'type'    => 'checkbox',
+				'label'   => $label,
+				'section' => 'turn_da_page_options',
+			)
+		);
+	}
+
 	// Post cards (front page, category/archive pages, blog, search).
 	$wp_customize->add_section(
 		'turn_da_page_cards',
@@ -334,11 +358,11 @@ function turn_da_page_front_section() {
 	if ( $category ) {
 		$link = get_category_link( $category );
 		/* translators: %s: category name. */
-		$link_text = sprintf( __( 'All %s →', 'turn-da-page' ), $category->name );
+		$link_text = sprintf( __( 'All %s', 'turn-da-page' ), $category->name );
 	} else {
 		$posts_page = get_option( 'page_for_posts' );
 		$link       = $posts_page ? get_permalink( $posts_page ) : home_url( '/' );
-		$link_text  = __( 'All posts →', 'turn-da-page' );
+		$link_text  = __( 'All posts', 'turn-da-page' );
 	}
 
 	return array(
