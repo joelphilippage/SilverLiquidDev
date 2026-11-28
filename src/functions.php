@@ -136,13 +136,16 @@ add_action( 'wp_enqueue_scripts', 'turn_da_page_assets' );
  * Set the data-theme attribute early to prevent a flash of the wrong theme.
  */
 function turn_da_page_color_scheme_script() {
-	$default_scheme = get_theme_mod( 'turn_da_page_default_scheme', 'auto' );
+	$default_scheme = get_theme_mod( 'turn_da_page_default_scheme', 'light' );
+	// With the toggle hidden, visitors can't change the scheme, so ignore any choice
+	// they saved earlier and always use the default.
+	$allow_stored = turn_da_page_show_scheme_toggle();
 	?>
 	<script>
 	(function () {
 		try {
 			var setting = <?php echo wp_json_encode( $default_scheme ); ?>;
-			var stored = localStorage.getItem('turn-da-page-theme');
+			var stored = <?php echo $allow_stored ? 'true' : 'false'; ?> ? localStorage.getItem('turn-da-page-theme') : null;
 			var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 			var fallback = setting === 'light' ? 'light'
 				: (setting === 'dark' ? 'dark' : (prefersDark ? 'dark' : 'light'));
@@ -154,6 +157,15 @@ function turn_da_page_color_scheme_script() {
 	<?php
 }
 add_action( 'wp_head', 'turn_da_page_color_scheme_script', 1 );
+
+/**
+ * Whether the header shows the light/dark toggle (Customizer > Theme Options).
+ *
+ * @return bool
+ */
+function turn_da_page_show_scheme_toggle() {
+	return (bool) get_theme_mod( 'turn_da_page_show_scheme_toggle', false );
+}
 
 /**
  * Register widget areas.

@@ -92,7 +92,7 @@ function turn_da_page_customize_register( $wp_customize ) {
 	$wp_customize->add_setting(
 		'turn_da_page_default_scheme',
 		array(
-			'default'           => 'auto',
+			'default'           => 'light',
 			'sanitize_callback' => 'turn_da_page_sanitize_scheme',
 			'transport'         => 'refresh',
 		)
@@ -102,13 +102,32 @@ function turn_da_page_customize_register( $wp_customize ) {
 		array(
 			'type'        => 'radio',
 			'label'       => __( 'Default color scheme', 'turn-da-page' ),
-			'description' => __( 'The scheme shown to first-time visitors. Visitors can still toggle, and their choice is remembered.', 'turn-da-page' ),
+			'description' => __( 'The scheme visitors see. If the header toggle is shown, visitors can switch and their choice is remembered.', 'turn-da-page' ),
 			'section'     => 'turn_da_page_options',
 			'choices'     => array(
 				'auto'  => __( 'Follow the visitor\'s system setting', 'turn-da-page' ),
 				'light' => __( 'Light', 'turn-da-page' ),
 				'dark'  => __( 'Dark', 'turn-da-page' ),
 			),
+		)
+	);
+
+	// Light/dark toggle button in the header.
+	$wp_customize->add_setting(
+		'turn_da_page_show_scheme_toggle',
+		array(
+			'default'           => false,
+			'sanitize_callback' => 'turn_da_page_sanitize_checkbox',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		'turn_da_page_show_scheme_toggle',
+		array(
+			'type'        => 'checkbox',
+			'label'       => __( 'Show light/dark toggle in the header', 'turn-da-page' ),
+			'description' => __( 'When hidden, every visitor sees the default color scheme above.', 'turn-da-page' ),
+			'section'     => 'turn_da_page_options',
 		)
 	);
 

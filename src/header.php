@@ -82,10 +82,12 @@
 			</nav>
 
 			<div class="header-tools">
-				<button class="icon-btn theme-toggle" type="button" aria-label="<?php esc_attr_e( 'Toggle dark mode', 'turn-da-page' ); ?>">
-					<span class="sun"><?php echo turn_da_page_icon( 'sun' ); // phpcs:ignore ?></span>
-					<span class="moon"><?php echo turn_da_page_icon( 'moon' ); // phpcs:ignore ?></span>
-				</button>
+				<?php if ( turn_da_page_show_scheme_toggle() ) : ?>
+					<button class="icon-btn theme-toggle" type="button" aria-label="<?php esc_attr_e( 'Toggle dark mode', 'turn-da-page' ); ?>">
+						<span class="sun"><?php echo turn_da_page_icon( 'sun' ); // phpcs:ignore ?></span>
+						<span class="moon"><?php echo turn_da_page_icon( 'moon' ); // phpcs:ignore ?></span>
+					</button>
+				<?php endif; ?>
 				<button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="<?php esc_attr_e( 'Toggle menu', 'turn-da-page' ); ?>">
 					<span class="open-icon"><?php echo turn_da_page_icon( 'menu' ); // phpcs:ignore ?></span>
 					<span class="close-icon" hidden><?php echo turn_da_page_icon( 'close' ); // phpcs:ignore ?></span>
