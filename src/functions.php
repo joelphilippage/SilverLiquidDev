@@ -201,7 +201,7 @@ function turn_da_page_reading_time( $post_id = null ) {
 /**
  * Social profiles used in the hero and footer.
  *
- * Set the GitHub and NuGet URLs under Appearance > Customize > Theme Options;
+ * Set the GitHub, NuGet, and Instagram URLs under Appearance > Customize > Theme Options;
  * an icon is rendered only when its URL is filled in. RSS points at the site's
  * own feed and is always available.
  *
@@ -226,6 +226,14 @@ function turn_da_page_social_links() {
 		);
 	}
 
+	$instagram = get_theme_mod( 'turn_da_page_instagram_url', '' );
+	if ( $instagram ) {
+		$links['instagram'] = array(
+			'label' => 'Instagram',
+			'url'   => $instagram,
+		);
+	}
+
 	// The site's own feed — not a third-party profile, so always shown.
 	$links['rss'] = array(
 		'label' => 'RSS',
@@ -245,6 +253,7 @@ function turn_da_page_icon( $name ) {
 	$icons = array(
 		'github' => '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>',
 		'nuget'  => '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.4 9.6a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2zM9 6.2a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM12 1.2 4.2 5.7A4 4 0 0 0 2.2 9.2v5.6a4 4 0 0 0 2 3.5l7.8 4.5a4 4 0 0 0 4 0l7.8-4.5a4 4 0 0 0 2-3.5V9.2a4 4 0 0 0-2-3.5L16 1.2a4 4 0 0 0-4 0z" opacity=".18"/><circle cx="9" cy="8" r="2.4"/><circle cx="16.6" cy="12.4" r="3.4"/></svg>',
+		'instagram' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>',
 		'rss'    => '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9h2.8A11.8 11.8 0 0 0 4 8.2V11zm0 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm0-9a16 16 0 0 1 16 16h2.8A18.8 18.8 0 0 0 4 4.2V7z"/></svg>',
 		'arrow'  => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
 		'copy'   => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',

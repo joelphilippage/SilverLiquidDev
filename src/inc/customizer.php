@@ -70,6 +70,25 @@ function turn_da_page_customize_register( $wp_customize ) {
 	);
 
 	$wp_customize->add_setting(
+		'turn_da_page_instagram_url',
+		array(
+			'default'           => '',
+			'sanitize_callback' => 'esc_url_raw',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		'turn_da_page_instagram_url',
+		array(
+			'type'        => 'url',
+			'label'       => __( 'Instagram URL', 'turn-da-page' ),
+			'description' => __( 'Your Instagram profile, e.g. https://www.instagram.com/yourname/. Leave empty to hide the icon.', 'turn-da-page' ),
+			'section'     => 'turn_da_page_options',
+			'settings'    => 'turn_da_page_instagram_url',
+		)
+	);
+
+	$wp_customize->add_setting(
 		'turn_da_page_nuget_url',
 		array(
 			'default'           => '',
