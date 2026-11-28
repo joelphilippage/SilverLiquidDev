@@ -1,0 +1,19 @@
+# Copy this file to deploy.properties and fill it in.
+# deploy.properties is gitignored. Never commit it, because it holds your password.
+
+# ftp, ftps (FTP over TLS, recommended if your host supports it), or sftp
+protocol=ftps
+host=ftp.turndapage.com
+# Optional. Defaults to 21 for ftp/ftps, 22 for sftp.
+port=
+username=
+# Leave empty to be asked for the password each time you deploy.
+password=
+
+# Path to the active theme folder as your FTP account sees it. A path without a
+# leading "/" is relative to the folder you land in after logging in.
+# Often one of:
+#   /public_html/wp-content/themes/turn-da-page
+#   /wp-content/themes/turn-da-page
+#   /home/<user>/public_html/wp-content/themes/turn-da-page   (typical for sftp)
+remote_path=/public_html/wp-content/themes/turn-da-page
