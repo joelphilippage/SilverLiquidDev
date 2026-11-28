@@ -472,6 +472,30 @@ h1, h2, h3, h4 {
   transition: opacity 0.25s ease;
   pointer-events: none;
 }
+/* Card with featured image: image on the left, filling the card's full height. */
+.card--media {
+  display: grid;
+  grid-template-columns: minmax(180px, 34%) minmax(0, 1fr);
+  padding: 0;
+  overflow: hidden;
+}
+.card--media .card-body { padding: 1.4rem 1.5rem; display: flex; flex-direction: column; }
+.card--media .card-foot { margin-top: auto; }
+.card-media { display: block; position: relative; min-height: 180px; background: var(--surface-2); }
+.card-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+.card--media:hover .card-media img { transform: scale(1.03); }
+@media (max-width: 640px) {
+  .card--media { grid-template-columns: 1fr; }
+  .card-media { min-height: 0; aspect-ratio: 16 / 9; }
+}
+
 .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift), var(--rim); }
 .card:hover::after { opacity: 0.9; }
 

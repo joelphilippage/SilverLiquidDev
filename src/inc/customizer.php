@@ -154,6 +154,96 @@ function turn_da_page_customize_register( $wp_customize ) {
 			'section'     => 'turn_da_page_options',
 		)
 	);
+
+	// Post cards (front page, category/archive pages, blog, search).
+	$wp_customize->add_section(
+		'turn_da_page_cards',
+		array(
+			'title'       => __( 'Post Cards', 'turn-da-page' ),
+			'description' => __( 'What each post card shows on the front page, category pages, blog, and search results.', 'turn-da-page' ),
+			'priority'    => 31,
+		)
+	);
+
+	$card_toggles = array(
+		'show_image'        => __( 'Show featured image', 'turn-da-page' ),
+		'show_category'     => __( 'Show category', 'turn-da-page' ),
+		'show_date'         => __( 'Show date', 'turn-da-page' ),
+		'show_reading_time' => __( 'Show reading time', 'turn-da-page' ),
+	);
+	foreach ( $card_toggles as $key => $label ) {
+		$wp_customize->add_setting(
+			'turn_da_page_card_' . $key,
+			array(
+				'default'           => turn_da_page_card_defaults()[ $key ],
+				'sanitize_callback' => 'turn_da_page_sanitize_checkbox',
+				'transport'         => 'refresh',
+			)
+		);
+		$wp_customize->add_control(
+			'turn_da_page_card_' . $key,
+			array(
+				'type'    => 'checkbox',
+				'label'   => $label,
+				'section' => 'turn_da_page_cards',
+			)
+		);
+	}
+
+	$wp_customize->add_setting(
+		'turn_da_page_card_link_text',
+		array(
+			'default'           => turn_da_page_card_defaults()['link_text'],
+			'sanitize_callback' => 'sanitize_text_field',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		'turn_da_page_card_link_text',
+		array(
+			'type'        => 'text',
+			'label'       => __( 'Link text', 'turn-da-page' ),
+			'description' => __( 'The link at the bottom of each card, e.g. "Learn more". Leave empty to hide it.', 'turn-da-page' ),
+			'section'     => 'turn_da_page_cards',
+		)
+	);
+}
+
+/**
+ * Default values for the post-card options.
+ *
+ * @return array
+ */
+function turn_da_page_card_defaults() {
+	return array(
+		'show_image'        => true,
+		'show_category'     => true,
+		'show_date'         => true,
+		'show_reading_time' => true,
+		'link_text'         => __( 'Read more', 'turn-da-page' ),
+	);
+}
+
+/**
+ * Read one post-card option.
+ *
+ * @param string $key Option key (see turn_da_page_card_defaults()).
+ * @return bool|string
+ */
+function turn_da_page_card_option( $key ) {
+	$defaults = turn_da_page_card_defaults();
+	$value    = get_theme_mod( 'turn_da_page_card_' . $key, $defaults[ $key ] );
+	return is_bool( $defaults[ $key ] ) ? (bool) $value : trim( (string) $value );
+}
+
+/**
+ * Sanitize a checkbox value.
+ *
+ * @param mixed $value Raw value.
+ * @return bool
+ */
+function turn_da_page_sanitize_checkbox( $value ) {
+	return (bool) $value;
 }
 add_action( 'customize_register', 'turn_da_page_customize_register' );
 
