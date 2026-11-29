@@ -11,7 +11,7 @@ get_header();
 <div class="wrap">
 	<header class="page-hero">
 		<span class="eyebrow"><?php esc_html_e( 'News', 'turn-da-page' ); ?></span>
-		<h1>
+		<h1 class="section-title--bar">
 			<?php
 			if ( is_home() && ! is_front_page() ) {
 				single_post_title();

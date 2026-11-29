@@ -11,7 +11,7 @@ get_header();
 <div class="wrap wrap--narrow">
 	<div class="empty-state">
 		<span class="eyebrow"><?php esc_html_e( 'Error 404', 'turn-da-page' ); ?></span>
-		<h1 style="font-size:clamp(2rem,8vw,3.5rem);">404 — <?php esc_html_e( 'Page not found', 'turn-da-page' ); ?></h1>
+		<h1 class="section-title--bar" style="font-size:clamp(2rem,8vw,3.5rem);">404 — <?php esc_html_e( 'Page not found', 'turn-da-page' ); ?></h1>
 		<p><?php esc_html_e( 'That page may have moved or never existed.', 'turn-da-page' ); ?></p>
 		<p style="margin-top:1.4rem;">
 			<a class="btn btn--primary" href="<?php echo esc_url( home_url( '/' ) ); ?>">

@@ -10,7 +10,7 @@ get_header();
 
 <div class="wrap">
 	<header class="page-hero">
-		<h1><?php echo wp_kses_post( get_the_archive_title() ); ?></h1>
+		<h1 class="section-title--bar"><?php echo wp_kses_post( get_the_archive_title() ); ?></h1>
 		<?php
 		$desc = get_the_archive_description();
 		if ( $desc ) {

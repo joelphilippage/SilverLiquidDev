@@ -22,7 +22,7 @@ if ( ! is_home() ) :
 			?>
 			<article <?php post_class( 'article' ); ?>>
 				<header class="article-header">
-					<h1><?php the_title(); ?></h1>
+					<h1 class="section-title--bar"><?php the_title(); ?></h1>
 				</header>
 
 				<?php if ( has_post_thumbnail() ) : ?>
@@ -118,7 +118,7 @@ $featured = turn_da_page_featured_posts();
 if ( $featured ) :
 	$featured_note = trim( (string) get_theme_mod( 'turn_da_page_featured_note', '' ) );
 	?>
-	<section class="section wrap featured featured--<?php echo esc_attr( turn_da_page_hero_option( 'hero_font' ) ); ?>">
+	<section class="section wrap featured">
 		<div class="section-head">
 			<h2 class="section-title--bar"><?php echo esc_html( get_theme_mod( 'turn_da_page_featured_heading', __( 'Featured', 'turn-da-page' ) ) ); ?></h2>
 			<?php if ( '' !== $featured_note ) : ?>
@@ -153,7 +153,7 @@ if ( ! empty( $cats ) ) :
 	<section class="section wrap" aria-label="<?php esc_attr_e( 'Topics', 'turn-da-page' ); ?>">
 		<div class="section-head">
 			<div>
-				<h2><?php esc_html_e( 'Topics', 'turn-da-page' ); ?></h2>
+				<h2 class="section-title--bar"><?php esc_html_e( 'Topics', 'turn-da-page' ); ?></h2>
 			</div>
 		</div>
 		<div class="stack-tags">
@@ -171,7 +171,7 @@ endif;
 <section class="section wrap" id="latest">
 	<div class="section-head">
 		<div>
-			<h2><?php echo esc_html( $front_section['heading'] ); ?></h2>
+			<h2 class="section-title--bar"><?php echo esc_html( $front_section['heading'] ); ?></h2>
 		</div>
 	</div>
 

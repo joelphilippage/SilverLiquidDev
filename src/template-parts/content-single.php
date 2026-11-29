@@ -17,7 +17,7 @@
 				<span><?php echo esc_html( turn_da_page_reading_time() ); ?> <?php esc_html_e( 'min read', 'turn-da-page' ); ?></span>
 			<?php endif; ?>
 		</div>
-		<h1><?php the_title(); ?></h1>
+		<h1 class="section-title--bar"><?php the_title(); ?></h1>
 	</header>
 
 	<?php if ( has_post_thumbnail() ) : ?>

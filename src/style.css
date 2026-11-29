@@ -941,16 +941,19 @@ figure.wp-block-image figcaption { font-family: var(--font-body); font-size: 0.8
    Front-page Featured section (Customize > Featured Posts)
    =========================================================== */
 .featured .section-head { align-items: center; }
-.section-title--bar { display: flex; align-items: center; gap: 0.7rem; }
+/* Headings with an orange bar: section headings and page / post / archive titles. */
+.section-title--bar { display: flex; align-items: flex-start; gap: 0.7rem; }
 .section-title--bar::before {
   content: "";
   flex: none;
   width: 6px;
-  height: 1.05em;
+  height: 0.95em;
+  margin-top: max(0px, calc((1lh - 0.95em) / 2));
   border-radius: 3px;
   background: linear-gradient(180deg, #f59e0b, var(--btn-primary));
 }
-.featured--serif .section-title--bar { font-family: "Cinzel", Georgia, "Times New Roman", serif; font-weight: 700; letter-spacing: 0.01em; }
+/* Customize > Front Page Hero > Heading font also sets these headings. */
+.headings-serif .section-title--bar { font-family: "Cinzel", Georgia, "Times New Roman", serif; font-weight: 700; letter-spacing: 0.01em; }
 .featured-note { margin: 0; font-size: 0.85rem; color: var(--muted); }
 
 .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1.2rem; }

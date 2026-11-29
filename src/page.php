@@ -15,7 +15,7 @@ get_header();
 		?>
 		<article <?php post_class( 'article' ); ?>>
 			<header class="article-header">
-				<h1><?php the_title(); ?></h1>
+				<h1 class="section-title--bar"><?php the_title(); ?></h1>
 			</header>
 
 			<?php if ( has_post_thumbnail() ) : ?>

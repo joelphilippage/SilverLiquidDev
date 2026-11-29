@@ -313,7 +313,8 @@ function turn_da_page_hero_customize_register( $wp_customize ) {
 		'turn_da_page_sanitize_hero_font',
 		array(
 			'type'    => 'radio',
-			'label'   => __( 'Heading font', 'turn-da-page' ),
+			'label'       => __( 'Heading font', 'turn-da-page' ),
+			'description' => __( 'Also used for section headings and page, post, and category titles.', 'turn-da-page' ),
 			'section' => 'turn_da_page_hero',
 			'choices' => array(
 				'serif'   => __( 'Classic serif (Cinzel)', 'turn-da-page' ),
@@ -406,6 +407,9 @@ function turn_da_page_brand_image( $class, $size = 96 ) {
  */
 function turn_da_page_hero_body_classes( $classes ) {
 	$classes[] = 'header-' . turn_da_page_hero_option( 'header_style' );
+	if ( 'serif' === turn_da_page_hero_option( 'hero_font' ) ) {
+		$classes[] = 'headings-serif';
+	}
 	if ( is_front_page() && is_home() ) {
 		$classes[] = 'has-hero';
 	}
