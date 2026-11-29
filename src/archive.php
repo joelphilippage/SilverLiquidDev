@@ -10,19 +10,6 @@ get_header();
 
 <div class="wrap">
 	<header class="page-hero">
-		<span class="eyebrow">
-			<?php
-			if ( is_category() ) {
-				esc_html_e( 'Category', 'turn-da-page' );
-			} elseif ( is_tag() ) {
-				esc_html_e( 'Tag', 'turn-da-page' );
-			} elseif ( is_author() ) {
-				esc_html_e( 'Author', 'turn-da-page' );
-			} else {
-				esc_html_e( 'Archive', 'turn-da-page' );
-			}
-			?>
-		</span>
 		<h1><?php echo wp_kses_post( get_the_archive_title() ); ?></h1>
 		<?php
 		$desc = get_the_archive_description();

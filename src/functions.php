@@ -159,6 +159,12 @@ function turn_da_page_color_scheme_script() {
 add_action( 'wp_head', 'turn_da_page_color_scheme_script', 1 );
 
 /**
+ * Archive headings show just the name ("Game Reviews"), without WordPress's
+ * "Category:", "Tag:", "Author:" etc. prefix.
+ */
+add_filter( 'get_the_archive_title_prefix', '__return_empty_string' );
+
+/**
  * Whether the header shows the light/dark toggle (Customizer > Theme Options).
  *
  * @return bool
