@@ -437,6 +437,15 @@ h1, h2, h3, h4 {
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
+/* Thin grey outline so the heading stays readable over a background image. */
+.hero-name {
+  --hero-outline: #9ca3af;
+  filter:
+    drop-shadow(1px 0 0 var(--hero-outline))
+    drop-shadow(-1px 0 0 var(--hero-outline))
+    drop-shadow(0 1px 0 var(--hero-outline))
+    drop-shadow(0 -1px 0 var(--hero-outline));
+}
 .hero--serif .hero-name { font-family: "Cinzel", Georgia, "Times New Roman", serif; font-weight: 700; letter-spacing: 0.01em; }
 .hero-highlight {
   display: block;
