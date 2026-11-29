@@ -55,45 +55,62 @@ if ( ! is_home() ) :
 endif;
 ?>
 
-<section class="hero wrap">
-	<div class="intro-grid<?php echo has_header_image() ? '' : ' intro-grid--single'; ?>">
-		<div class="hero-copy">
-			<?php
-			$display_name = get_bloginfo( 'name' );
-			$tagline      = get_bloginfo( 'description' );
-			?>
-			<h1 class="hero-name"><?php echo esc_html( $display_name ); ?></h1>
-			<p class="hero-tag">
-				<?php
-				echo $tagline
-					? esc_html( $tagline )
-					: esc_html__( 'An independent game studio. News, devlogs, and updates on what we are making.', 'turn-da-page' );
-				?>
-			</p>
-			<?php
-			$front_section = turn_da_page_front_section();
-			$show_hero_btn = (bool) get_theme_mod( 'turn_da_page_front_show_hero_button', false );
-			$social        = turn_da_page_social_links();
-			if ( $show_hero_btn || isset( $social['github'] ) ) :
-				?>
-				<div class="hero-actions">
-					<?php if ( $show_hero_btn ) : ?>
-						<a class="btn btn--primary" href="#latest">
-							<?php echo esc_html( $front_section['heading'] ); ?> <?php echo turn_da_page_icon( 'arrow' ); // phpcs:ignore ?>
-						</a>
-					<?php endif; ?>
-					<?php if ( isset( $social['github'] ) ) : ?>
-						<a class="btn" href="<?php echo esc_url( $social['github']['url'] ); ?>" target="_blank" rel="noopener">
-							<?php echo turn_da_page_icon( 'github' ); // phpcs:ignore ?> GitHub
-						</a>
-					<?php endif; ?>
-				</div>
-			<?php endif; ?>
-		</div>
+<?php
+$front_section = turn_da_page_front_section();
+$hero_heading  = turn_da_page_hero_option( 'hero_heading' );
+$hero_heading  = '' !== $hero_heading ? $hero_heading : get_bloginfo( 'name' );
+$hero_accent   = turn_da_page_hero_option( 'hero_highlight' );
+$hero_text     = turn_da_page_hero_option( 'hero_text' );
+if ( '' === $hero_text ) {
+	$hero_text = get_bloginfo( 'description' );
+	$hero_text = $hero_text ? esc_html( $hero_text ) : esc_html__( 'An independent game studio. News, devlogs, and updates on what we are making.', 'turn-da-page' );
+}
+$hero_logo     = turn_da_page_hero_option( 'hero_show_logo' ) ? turn_da_page_brand_image( 'hero-logo-image', 192 ) : '';
+$show_hero_btn = (bool) get_theme_mod( 'turn_da_page_front_show_hero_button', true );
+$hero_btn_text = turn_da_page_hero_option( 'hero_button_text' );
+/* translators: %s: front-page posts heading, e.g. "Latest Games". */
+$hero_btn_text = '' !== $hero_btn_text ? $hero_btn_text : sprintf( __( 'Explore %s', 'turn-da-page' ), $front_section['heading'] );
+$hero_btn_icon = turn_da_page_hero_option( 'hero_button_icon' );
+$hero_cta      = turn_da_page_hero_option( 'hero_show_cta' ) ? turn_da_page_cta() : null;
+$social        = turn_da_page_social_links();
+?>
+<section class="hero hero--<?php echo esc_attr( turn_da_page_hero_option( 'hero_font' ) ); ?>">
+	<?php if ( has_header_image() ) : ?>
+		<div class="hero-bg" aria-hidden="true"><?php the_header_image_tag( array( 'alt' => '' ) ); ?></div>
+	<?php endif; ?>
 
-		<?php if ( has_header_image() ) : ?>
-			<div class="hero-visual">
-				<?php the_header_image_tag( array( 'class' => 'header-image' ) ); ?>
+	<div class="wrap hero-inner">
+		<?php if ( $hero_logo ) : ?>
+			<div class="hero-logo"><?php echo $hero_logo; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped parts. ?></div>
+		<?php endif; ?>
+
+		<h1 class="hero-name">
+			<?php echo esc_html( $hero_heading ); ?>
+			<?php if ( '' !== $hero_accent ) : ?>
+				<span class="hero-highlight"><?php echo esc_html( $hero_accent ); ?></span>
+			<?php endif; ?>
+		</h1>
+
+		<p class="hero-tag"><?php echo wp_kses_post( $hero_text ); ?></p>
+
+		<?php if ( $show_hero_btn || $hero_cta || isset( $social['github'] ) ) : ?>
+			<div class="hero-actions">
+				<?php if ( $show_hero_btn ) : ?>
+					<a class="btn btn--hero" href="#latest">
+						<?php echo $hero_btn_icon ? turn_da_page_icon( $hero_btn_icon ) : ''; // phpcs:ignore ?>
+						<span><?php echo esc_html( $hero_btn_text ); ?></span>
+					</a>
+				<?php endif; ?>
+				<?php
+				if ( $hero_cta ) {
+					turn_da_page_cta_button( $hero_cta, 'btn btn--hero-alt' );
+				}
+				?>
+				<?php if ( isset( $social['github'] ) ) : ?>
+					<a class="btn btn--hero-alt" href="<?php echo esc_url( $social['github']['url'] ); ?>" target="_blank" rel="noopener">
+						<?php echo turn_da_page_icon( 'github' ); // phpcs:ignore ?> <span>GitHub</span>
+					</a>
+				<?php endif; ?>
 			</div>
 		<?php endif; ?>
 	</div>

@@ -224,7 +224,6 @@ function turn_da_page_customize_register( $wp_customize ) {
 
 	// Optional front-page extras.
 	$front_toggles = array(
-		'turn_da_page_front_show_hero_button' => __( 'Show a button in the hero that jumps to the posts section', 'turn-da-page' ),
 		'turn_da_page_front_show_topics'      => __( 'Show the Topics row (category tags) on the front page', 'turn-da-page' ),
 	);
 	foreach ( $front_toggles as $setting_id => $label ) {

@@ -4,7 +4,7 @@ Contributors: joelpage
 Requires at least: 6.5
 Tested up to: 6.9
 Requires PHP: 8.0
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, portfolio, two-columns, custom-menu, custom-logo, custom-header, custom-background, featured-images, translation-ready, full-width-template, block-styles, editor-style
@@ -65,6 +65,12 @@ No. The theme has no required or bundled plugins.
 
 == Changelog ==
 
+= 1.2.0 =
+* New front-page hero: full-width gradient banner with the site logo, a heading with an optional gold highlighted line, intro text, and two buttons (scroll to posts, and the call-to-action). Customize > Front Page Hero.
+* Header: dark or light style, a short line under the site name, and a call-to-action button in the top right (text, page or custom link, icon). Customize > Header.
+* Menu item icons: pick an icon for each item under Appearance > Menus.
+* Bundled the Cinzel font for the hero heading (optional).
+
 = 1.1.0 =
 * Header shows the custom logo or Site Icon next to the site name.
 * Theme Options: choose the category and heading for the front-page posts section.
@@ -90,6 +96,7 @@ a copy of which is included at assets/fonts/LICENSE.txt.
 * Space Grotesk — Copyright Florian Karsten, SIL Open Font License 1.1, https://fonts.google.com/specimen/Space+Grotesk
 * IBM Plex Sans — Copyright IBM Corp., SIL Open Font License 1.1, https://fonts.google.com/specimen/IBM+Plex+Sans
 * JetBrains Mono — Copyright JetBrains s.r.o., SIL Open Font License 1.1, https://fonts.google.com/specimen/JetBrains+Mono
+* Cinzel — Copyright The Cinzel Project Authors (Natanael Gama), SIL Open Font License 1.1, https://fonts.google.com/specimen/Cinzel
 
 SIL Open Font License 1.1: https://opensource.org/licenses/OFL-1.1
 

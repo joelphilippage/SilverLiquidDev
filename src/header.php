@@ -23,25 +23,12 @@
 <div class="site">
 	<header class="site-header">
 		<div class="wrap header-inner">
-			<?php
-			// Brand image: custom logo, else site icon, else initials badge.
-			$turn_da_page_logo_id = get_theme_mod( 'custom_logo' );
-			$turn_da_page_icon    = has_site_icon() ? get_site_icon_url( 96 ) : '';
-			?>
 			<a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
 				<?php
-				if ( $turn_da_page_logo_id ) {
-					echo wp_get_attachment_image(
-						$turn_da_page_logo_id,
-						'full',
-						false,
-						array(
-							'class' => 'brand-image',
-							'alt'   => '',
-						)
-					);
-				} elseif ( $turn_da_page_icon ) {
-					printf( '<img class="brand-image" src="%s" alt="" width="40" height="40">', esc_url( $turn_da_page_icon ) );
+				// Brand image: custom logo, else Site Icon, else an initials badge.
+				$turn_da_page_brand_img = turn_da_page_brand_image( 'brand-image' );
+				if ( $turn_da_page_brand_img ) {
+					echo $turn_da_page_brand_img; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped parts.
 				} else {
 					// Initials from the first letters of up to three words of the site name.
 					$initials = '';
@@ -50,8 +37,14 @@
 					}
 					echo '<span class="brand-mark">' . esc_html( $initials ) . '</span>';
 				}
+				$turn_da_page_subtitle = turn_da_page_hero_option( 'brand_subtitle' );
 				?>
-				<span class="brand-name"><?php bloginfo( 'name' ); ?></span>
+				<span class="brand-text">
+					<span class="brand-name"><?php bloginfo( 'name' ); ?></span>
+					<?php if ( '' !== $turn_da_page_subtitle ) : ?>
+						<span class="brand-subtitle"><?php echo esc_html( $turn_da_page_subtitle ); ?></span>
+					<?php endif; ?>
+				</span>
 			</a>
 
 			<nav class="nav primary-nav" id="primary-nav" aria-label="<?php esc_attr_e( 'Primary', 'turn-da-page' ); ?>">
@@ -82,6 +75,12 @@
 			</nav>
 
 			<div class="header-tools">
+				<?php
+				$turn_da_page_cta = turn_da_page_cta();
+				if ( $turn_da_page_cta ) {
+					turn_da_page_cta_button( $turn_da_page_cta, 'btn btn--header-cta' );
+				}
+				?>
 				<?php if ( turn_da_page_show_scheme_toggle() ) : ?>
 					<button class="icon-btn theme-toggle" type="button" aria-label="<?php esc_attr_e( 'Toggle dark mode', 'turn-da-page' ); ?>">
 						<span class="sun"><?php echo turn_da_page_icon( 'sun' ); // phpcs:ignore ?></span>
