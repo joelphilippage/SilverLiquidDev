@@ -610,6 +610,21 @@ h1, h2, h3, h4 {
 }
 .pill:hover { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 
+/* Category labels: each category has its own color (Posts > Categories > Label color). */
+.pill--cat {
+  --pill-ink: color-mix(in srgb, var(--pill) 72%, #000);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 6px;
+  color: var(--pill-ink);
+  background: color-mix(in srgb, var(--pill) 14%, transparent);
+  border-color: color-mix(in srgb, var(--pill) 38%, transparent);
+}
+.pill--cat:hover { color: var(--pill-ink); border-color: var(--pill); background: color-mix(in srgb, var(--pill) 22%, transparent); }
+[data-theme="dark"] .pill--cat { --pill-ink: color-mix(in srgb, var(--pill) 65%, #fff); }
+
 .read-more { margin-left: auto; font-family: var(--font-body); font-size: 0.8rem; color: var(--muted); display: inline-flex; align-items: center; gap: 0.3rem; }
 .card:hover .read-more { color: var(--accent); }
 .read-more svg { width: 14px; height: 14px; transition: transform 0.18s ease; }

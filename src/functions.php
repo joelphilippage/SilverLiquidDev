@@ -308,8 +308,9 @@ function turn_da_page_primary_category() {
 	}
 	$cat = $cats[0];
 	printf(
-		'<a class="pill" href="%s">%s</a>',
+		'<a class="pill pill--cat" href="%1$s" style="--pill: %2$s">%3$s</a>',
 		esc_url( get_category_link( $cat->term_id ) ),
+		esc_attr( turn_da_page_category_color( $cat->term_id ) ),
 		esc_html( $cat->name )
 	);
 }
