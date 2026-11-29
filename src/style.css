@@ -953,7 +953,7 @@ figure.wp-block-image figcaption { font-family: var(--font-body); font-size: 0.8
 .featured--serif .section-title--bar { font-family: "Cinzel", Georgia, "Times New Roman", serif; font-weight: 700; letter-spacing: 0.01em; }
 .featured-note { margin: 0; font-size: 0.85rem; color: var(--muted); }
 
-.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 1.2rem; }
+.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1.2rem; }
 .feature-card {
   display: flex;
   gap: 1.1rem;
@@ -967,7 +967,7 @@ figure.wp-block-image figcaption { font-family: var(--font-body); font-size: 0.8
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 .feature-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift), var(--rim); border-color: color-mix(in srgb, var(--btn-primary) 35%, var(--border)); }
-.feature-media { flex: none; width: 160px; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--surface-2); }
+.feature-media { flex: none; width: 200px; aspect-ratio: 4 / 3; align-self: flex-start; border-radius: 12px; overflow: hidden; background: var(--surface-2); }
 .feature-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
 .feature-card:hover .feature-media img { transform: scale(1.04); }
 .feature-body { display: flex; flex-direction: column; min-width: 0; padding-block: 0.1rem; }
@@ -990,5 +990,5 @@ figure.wp-block-image figcaption { font-family: var(--font-body); font-size: 0.8
 [data-theme="dark"] .feature-link { color: #fbbf24; }
 @media (max-width: 480px) {
   .feature-card { flex-direction: column; }
-  .feature-media { width: 100%; aspect-ratio: 16 / 9; }
+  .feature-media { width: 100%; }
 }

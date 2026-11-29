@@ -14,7 +14,7 @@ $link_text     = turn_da_page_card_option( 'link_text' );
 <article <?php post_class( 'feature-card' ); ?>>
 	<?php if ( has_post_thumbnail() ) : ?>
 		<a class="feature-media" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
-			<?php the_post_thumbnail( 'medium', array( 'alt' => '' ) ); ?>
+			<?php the_post_thumbnail( 'medium_large', array( 'alt' => '' ) ); ?>
 		</a>
 	<?php endif; ?>
 
