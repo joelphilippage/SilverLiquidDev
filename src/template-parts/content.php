@@ -9,7 +9,7 @@
 
 $show_category = turn_da_page_card_option( 'show_category' );
 $show_date     = turn_da_page_card_option( 'show_date' );
-$show_reading  = turn_da_page_card_option( 'show_reading_time' );
+$show_reading  = turn_da_page_show_reading_time();
 $show_image    = turn_da_page_card_option( 'show_image' ) && has_post_thumbnail();
 $link_text     = turn_da_page_card_option( 'link_text' );
 

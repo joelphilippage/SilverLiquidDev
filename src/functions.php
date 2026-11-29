@@ -352,3 +352,4 @@ function turn_da_page_content_wrap_class() {
 require get_template_directory() . '/inc/customizer.php';
 require get_template_directory() . '/inc/block-styles.php';
 require get_template_directory() . '/inc/block-patterns.php';
+require get_template_directory() . '/inc/category-options.php';

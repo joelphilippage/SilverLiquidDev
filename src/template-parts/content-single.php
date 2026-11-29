@@ -12,8 +12,10 @@
 			<?php turn_da_page_primary_category(); ?>
 			<span class="sep" aria-hidden="true">·</span>
 			<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date( 'F j, Y' ) ); ?></time>
-			<span class="sep" aria-hidden="true">·</span>
-			<span><?php echo esc_html( turn_da_page_reading_time() ); ?> <?php esc_html_e( 'min read', 'turn-da-page' ); ?></span>
+			<?php if ( turn_da_page_show_reading_time() ) : ?>
+				<span class="sep" aria-hidden="true">·</span>
+				<span><?php echo esc_html( turn_da_page_reading_time() ); ?> <?php esc_html_e( 'min read', 'turn-da-page' ); ?></span>
+			<?php endif; ?>
 		</div>
 		<h1><?php the_title(); ?></h1>
 	</header>
