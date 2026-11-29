@@ -219,7 +219,7 @@ function turn_da_page_hero_customize_register( $wp_customize ) {
 		'turn_da_page_hero',
 		array(
 			'title'       => __( 'Front Page Hero', 'turn-da-page' ),
-			'description' => __( 'The banner at the top of the front page. A Header Image, if set, is shown faintly behind it.', 'turn-da-page' ),
+			'description' => __( 'The banner at the top of the front page.', 'turn-da-page' ),
 			'priority'    => 30,
 		)
 	);

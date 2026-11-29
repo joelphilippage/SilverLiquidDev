@@ -423,8 +423,6 @@ h1, h2, h3, h4 {
     radial-gradient(70% 80% at 100% 100%, color-mix(in srgb, var(--hero-end) 85%, transparent) 0%, transparent 70%),
     linear-gradient(135deg, var(--hero-start) 0%, color-mix(in srgb, var(--hero-start) 50%, var(--hero-end)) 55%, var(--hero-end) 100%);
 }
-.hero-bg { position: absolute; inset: 0; z-index: -1; opacity: 0.22; }
-.hero-bg img { width: 100%; height: 100%; object-fit: cover; }
 /* With the dark header, the hero slides up under it so the gradient fills the top of the page. */
 .header-dark .hero { margin-top: -67px; padding-top: calc(67px + clamp(2.5rem, 7vw, 5rem)); }
 .hero-inner { display: flex; flex-direction: column; align-items: center; }
