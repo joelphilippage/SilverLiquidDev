@@ -113,6 +113,32 @@ $social        = turn_da_page_social_links();
 </section>
 
 <?php
+// Featured posts, picked under Customize > Featured Posts.
+$featured = turn_da_page_featured_posts();
+if ( $featured ) :
+	$featured_note = trim( (string) get_theme_mod( 'turn_da_page_featured_note', '' ) );
+	?>
+	<section class="section wrap featured featured--<?php echo esc_attr( turn_da_page_hero_option( 'hero_font' ) ); ?>">
+		<div class="section-head">
+			<h2 class="section-title--bar"><?php echo esc_html( get_theme_mod( 'turn_da_page_featured_heading', __( 'Featured', 'turn-da-page' ) ) ); ?></h2>
+			<?php if ( '' !== $featured_note ) : ?>
+				<p class="featured-note"><?php echo esc_html( str_replace( '%d', (string) count( $featured ), $featured_note ) ); ?></p>
+			<?php endif; ?>
+		</div>
+		<div class="feature-grid">
+			<?php
+			global $post;
+			foreach ( $featured as $post ) : // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Restored by wp_reset_postdata().
+				setup_postdata( $post );
+				get_template_part( 'template-parts/content', 'featured' );
+			endforeach;
+			wp_reset_postdata();
+			?>
+		</div>
+	</section>
+	<?php
+endif;
+
 // Topics row (category tags), optional under Theme Options.
 $cats = ! get_theme_mod( 'turn_da_page_front_show_topics', false ) ? array() : get_categories(
 	array(

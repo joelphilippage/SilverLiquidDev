@@ -382,3 +382,4 @@ require get_template_directory() . '/inc/block-patterns.php';
 require get_template_directory() . '/inc/category-options.php';
 require get_template_directory() . '/inc/menu-icons.php';
 require get_template_directory() . '/inc/hero-header.php';
+require get_template_directory() . '/inc/featured.php';
