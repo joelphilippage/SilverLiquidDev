@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function turn_da_page_hero_defaults() {
 	return array(
-		'header_style'       => 'dark',
+		'header_style'       => 'light',
 		'brand_subtitle'     => '',
 		'cta_text'           => '',
 		'cta_page'           => 0,
@@ -101,7 +101,7 @@ function turn_da_page_sanitize_choice( $value, $allowed ) {
  * @return string
  */
 function turn_da_page_sanitize_header_style( $value ) {
-	return turn_da_page_sanitize_choice( $value, array( 'dark', 'light' ) );
+	return turn_da_page_sanitize_choice( $value, array( 'light', 'dark' ) );
 }
 
 /**
@@ -158,8 +158,8 @@ function turn_da_page_hero_customize_register( $wp_customize ) {
 			'label'   => __( 'Header style', 'turn-da-page' ),
 			'section' => 'turn_da_page_header',
 			'choices' => array(
+				'light' => __( 'Light (default)', 'turn-da-page' ),
 				'dark'  => __( 'Dark (matches the front-page hero)', 'turn-da-page' ),
-				'light' => __( 'Light', 'turn-da-page' ),
 			),
 		)
 	);
@@ -219,7 +219,7 @@ function turn_da_page_hero_customize_register( $wp_customize ) {
 		'turn_da_page_hero',
 		array(
 			'title'       => __( 'Front Page Hero', 'turn-da-page' ),
-			'description' => __( 'The banner at the top of the front page.', 'turn-da-page' ),
+			'description' => __( 'The banner at the top of the front page. A Header Image, if set, is shown faintly behind it.', 'turn-da-page' ),
 			'priority'    => 30,
 		)
 	);
