@@ -6,7 +6,7 @@
  * - "Header": header style, the small line under the site name, and the
  *   call-to-action button in the top right.
  * - "Front Page Hero": logo, heading, highlighted heading, intro text,
- *   buttons, font, and background colors.
+ *   buttons, and font.
  *
  * @package Turn_Da_Page
  */
@@ -36,8 +36,6 @@ function turn_da_page_hero_defaults() {
 		'hero_button_icon'   => '',
 		'hero_show_cta'      => true,
 		'hero_font'          => 'serif',
-		'hero_color_start'   => '#1c1240',
-		'hero_color_end'     => '#c2410c',
 	);
 }
 
@@ -159,7 +157,7 @@ function turn_da_page_hero_customize_register( $wp_customize ) {
 			'section' => 'turn_da_page_header',
 			'choices' => array(
 				'light' => __( 'Light (default)', 'turn-da-page' ),
-				'dark'  => __( 'Dark (matches the front-page hero)', 'turn-da-page' ),
+				'dark'  => __( 'Dark', 'turn-da-page' ),
 			),
 		)
 	);
@@ -323,24 +321,6 @@ function turn_da_page_hero_customize_register( $wp_customize ) {
 			),
 		)
 	);
-	$add(
-		'hero_color_start',
-		'sanitize_hex_color',
-		array(
-			'type'        => 'color',
-			'label'       => __( 'Background color (top left)', 'turn-da-page' ),
-			'section'     => 'turn_da_page_hero',
-		)
-	);
-	$add(
-		'hero_color_end',
-		'sanitize_hex_color',
-		array(
-			'type'        => 'color',
-			'label'       => __( 'Background color (bottom right)', 'turn-da-page' ),
-			'section'     => 'turn_da_page_hero',
-		)
-	);
 }
 add_action( 'customize_register', 'turn_da_page_hero_customize_register' );
 
@@ -432,19 +412,3 @@ function turn_da_page_hero_body_classes( $classes ) {
 	return $classes;
 }
 add_filter( 'body_class', 'turn_da_page_hero_body_classes' );
-
-/**
- * Print the hero colors as CSS custom properties.
- */
-function turn_da_page_hero_css() {
-	$defaults = turn_da_page_hero_defaults();
-	$start    = sanitize_hex_color( turn_da_page_hero_option( 'hero_color_start' ) );
-	$end      = sanitize_hex_color( turn_da_page_hero_option( 'hero_color_end' ) );
-	$css      = sprintf(
-		':root { --hero-start: %1$s; --hero-end: %2$s; }',
-		$start ? $start : $defaults['hero_color_start'],
-		$end ? $end : $defaults['hero_color_end']
-	);
-	printf( "<style id=\"turn-da-page-hero\">%s</style>\n", wp_strip_all_tags( $css ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Sanitized hex colors.
-}
-add_action( 'wp_head', 'turn_da_page_hero_css', 21 );

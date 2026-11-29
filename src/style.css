@@ -46,7 +46,7 @@ Tags: blog, portfolio, two-columns, custom-menu, custom-logo, custom-header, cus
   --btn-primary-hover: #c2410c;
   --btn-primary-ink: #ffffff;
   --brand-gold: #c2410c;     /* menu icons, header subtitle and CTA (light header) */
-  --hero-gold: linear-gradient(90deg, #fde047 0%, #fbbf24 45%, #f59e0b 100%);
+  --hero-gold: linear-gradient(90deg, #d97706 0%, #ea580c 100%);
   --iris: linear-gradient(120deg, #c9d2ff 0%, #e9d6f7 28%, #cfeefb 55%, #dfe4ee 80%, #f4d9e8 100%);
 
   --code-bg: #14171d;
@@ -67,6 +67,7 @@ Tags: blog, portfolio, two-columns, custom-menu, custom-logo, custom-header, cus
 [data-theme="dark"] {
   /* Dark theme — gunmetal glass */
   --brand-gold: #fbbf24;
+  --hero-gold: linear-gradient(90deg, #fde047 0%, #fbbf24 45%, #f59e0b 100%);
   --bg: #0e1116;
   --ink: #e9edf4;
   --muted: #a3acba;          /* ~5.4:1 on dark glass */
@@ -241,7 +242,7 @@ h1, h2, h3, h4 {
   --ink: #f6f3ff;
   --muted: rgba(246, 243, 255, 0.8);
   --border: rgba(255, 255, 255, 0.12);
-  --surface: color-mix(in srgb, var(--hero-start, #1c1240) 96%, transparent);
+  --surface: color-mix(in srgb, #1c1240 96%, transparent);
   --accent: #fbbf24;
   --accent-soft: rgba(255, 255, 255, 0.08);
   --brand-gold: #fbbf24;
@@ -250,8 +251,6 @@ h1, h2, h3, h4 {
   border-bottom-color: rgba(255, 255, 255, 0.08);
   box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.7);
 }
-/* Over the front-page hero the header starts see-through. */
-.header-dark.has-hero .site-header { --surface: color-mix(in srgb, var(--hero-start, #1c1240) 55%, transparent); }
 
 .brand { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--font-display); }
 .brand:hover { color: var(--ink); }
@@ -383,7 +382,7 @@ h1, h2, h3, h4 {
   }
   .primary-nav.open { opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto; }
   /* Blur can't reach through the header's own backdrop filter, so the dark menu panel is solid. */
-  .header-dark .primary-nav { background: color-mix(in srgb, var(--hero-start, #1c1240) 92%, #000); }
+  .header-dark .primary-nav { background: color-mix(in srgb, #1c1240 92%, #000); }
   .primary-nav ul { flex-direction: column; gap: 0.1rem; }
   .nav a, .nav .menu-item a { padding: 0.7rem 0.8rem; font-size: 1rem; }
 
@@ -411,20 +410,10 @@ h1, h2, h3, h4 {
 /* ===========================================================
    Hero (front page)
    =========================================================== */
-.has-hero .site-main { padding-top: 0; }
 .hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding-block: clamp(2.5rem, 7vw, 5rem) clamp(3rem, 8vw, 5.5rem);
+  padding-block: clamp(1rem, 4vw, 2.5rem) clamp(2rem, 6vw, 4rem);
   text-align: center;
-  color: #fff;
-  background:
-    radial-gradient(70% 80% at 100% 100%, color-mix(in srgb, var(--hero-end) 85%, transparent) 0%, transparent 70%),
-    linear-gradient(135deg, var(--hero-start) 0%, color-mix(in srgb, var(--hero-start) 50%, var(--hero-end)) 55%, var(--hero-end) 100%);
 }
-/* With the dark header, the hero slides up under it so the gradient fills the top of the page. */
-.header-dark .hero { margin-top: -67px; padding-top: calc(67px + clamp(2.5rem, 7vw, 5rem)); }
 .hero-inner { display: flex; flex-direction: column; align-items: center; }
 
 .hero-logo {
@@ -434,14 +423,13 @@ h1, h2, h3, h4 {
   padding: 14px;
   margin-bottom: 1.8rem;
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(251, 191, 36, 0.45);
-  box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--btn-primary) 40%, transparent);
+  box-shadow: var(--shadow), var(--rim);
 }
 .hero-logo img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; }
 
 .hero-name {
-  color: #fff;
   font-size: clamp(2.3rem, 7vw, 4.4rem);
   line-height: 1.06;
   max-width: 960px;
@@ -457,8 +445,8 @@ h1, h2, h3, h4 {
   background-clip: text;
   color: transparent;
 }
-.hero-tag { font-size: clamp(1.05rem, 2.4vw, 1.25rem); color: rgba(255, 255, 255, 0.84); max-width: 48ch; margin: 0 0 2.2rem; }
-.hero-tag strong, .hero-tag b, .hero-tag a { color: #fbbf24; font-weight: 600; }
+.hero-tag { font-size: clamp(1.05rem, 2.4vw, 1.25rem); color: var(--muted); max-width: 48ch; margin: 0 0 2.2rem; }
+.hero-tag strong, .hero-tag b, .hero-tag a { color: var(--brand-gold); font-weight: 600; }
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem 1rem; }
 
 
@@ -514,8 +502,8 @@ h1, h2, h3, h4 {
   box-shadow: 0 12px 28px -12px rgba(234, 88, 12, 0.8);
 }
 .btn--hero:hover { color: #fff; border-color: transparent; filter: brightness(1.08); }
-.btn--hero-alt { color: #fff; background: rgba(18, 10, 30, 0.6); border-color: rgba(255, 255, 255, 0.14); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); }
-.btn--hero-alt:hover { color: #fff; border-color: rgba(255, 255, 255, 0.4); }
+.btn--hero-alt { color: var(--ink); }
+.btn--hero-alt:hover { color: var(--ink); }
 
 /* ===========================================================
    Section heading w/ eyebrow label
