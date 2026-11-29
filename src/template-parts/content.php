@@ -12,6 +12,7 @@ $show_date     = turn_da_page_card_option( 'show_date' );
 $show_reading  = turn_da_page_show_reading_time();
 $show_image    = turn_da_page_card_option( 'show_image' ) && has_post_thumbnail();
 $link_text     = turn_da_page_card_option( 'link_text' );
+$store_links   = turn_da_page_get_store_links();
 
 $meta_parts = array();
 if ( $show_date ) {
@@ -50,11 +51,14 @@ if ( $show_reading ) {
 
 		<p class="card-excerpt"><?php echo esc_html( wp_trim_words( get_the_excerpt(), 30, '…' ) ); ?></p>
 
-		<?php if ( '' !== $link_text ) : ?>
+		<?php if ( '' !== $link_text || '' !== $store_links ) : ?>
 			<div class="card-foot">
+				<?php echo $store_links; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped when built. ?>
+				<?php if ( '' !== $link_text ) : ?>
 				<a class="read-more" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr( $link_text . ': ' . get_the_title() ); ?>">
 					<?php echo esc_html( $link_text ); ?> <?php echo turn_da_page_icon( 'arrow' ); // phpcs:ignore ?>
 				</a>
+				<?php endif; ?>
 			</div>
 		<?php endif; ?>
 	</div>

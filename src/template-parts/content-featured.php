@@ -10,6 +10,7 @@
 $show_category = turn_da_page_card_option( 'show_category' );
 $show_date     = turn_da_page_card_option( 'show_date' );
 $link_text     = turn_da_page_card_option( 'link_text' );
+$store_links   = turn_da_page_get_store_links();
 ?>
 <article <?php post_class( 'feature-card' ); ?>>
 	<?php if ( has_post_thumbnail() ) : ?>
@@ -40,10 +41,15 @@ $link_text     = turn_da_page_card_option( 'link_text' );
 
 		<p class="feature-excerpt"><?php echo esc_html( wp_trim_words( get_the_excerpt(), 24, '…' ) ); ?></p>
 
-		<?php if ( '' !== $link_text ) : ?>
+		<?php if ( '' !== $link_text || '' !== $store_links ) : ?>
+		<div class="feature-foot">
+			<?php if ( '' !== $link_text ) : ?>
 			<a class="feature-link" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr( $link_text . ': ' . get_the_title() ); ?>">
 				<?php echo esc_html( $link_text ); ?> <?php echo turn_da_page_icon( 'arrow' ); // phpcs:ignore ?>
 			</a>
+			<?php endif; ?>
+			<?php echo $store_links; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped when built. ?>
+		</div>
 		<?php endif; ?>
 	</div>
 </article>

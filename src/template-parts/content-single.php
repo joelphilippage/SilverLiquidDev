@@ -18,6 +18,7 @@
 			<?php endif; ?>
 		</div>
 		<h1 class="section-title--bar"><?php the_title(); ?></h1>
+		<?php echo turn_da_page_get_store_links(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped when built. ?>
 	</header>
 
 	<?php if ( has_post_thumbnail() ) : ?>

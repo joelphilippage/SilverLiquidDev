@@ -973,7 +973,7 @@ figure.wp-block-image figcaption { font-family: var(--font-body); font-size: 0.8
 .feature-media { flex: none; width: 200px; aspect-ratio: 4 / 3; align-self: flex-start; border-radius: 12px; overflow: hidden; background: var(--surface-2); }
 .feature-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
 .feature-card:hover .feature-media img { transform: scale(1.04); }
-.feature-body { display: flex; flex-direction: column; min-width: 0; padding-block: 0.1rem; }
+.feature-body { flex: 1; display: flex; flex-direction: column; min-width: 0; padding-block: 0.1rem; }
 .feature-body .card-meta { margin-bottom: 0.45rem; }
 .feature-title { font-size: 1.2rem; line-height: 1.25; margin: 0 0 0.35rem; letter-spacing: -0.02em; }
 .feature-title a { color: var(--ink); }
@@ -987,7 +987,9 @@ figure.wp-block-image figcaption { font-family: var(--font-body); font-size: 0.8
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.feature-link { margin-top: auto; display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.85rem; font-weight: 600; color: var(--btn-primary-hover); }
+.feature-foot { margin-top: auto; display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.feature-foot .store-links { margin-left: auto; }
+.feature-link { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.85rem; font-weight: 600; color: var(--btn-primary-hover); }
 .feature-link svg { width: 14px; height: 14px; transition: transform 0.18s ease; }
 .feature-card:hover .feature-link svg { transform: translateX(3px); }
 [data-theme="dark"] .feature-link { color: #fbbf24; }
@@ -995,3 +997,19 @@ figure.wp-block-image figcaption { font-family: var(--font-body); font-size: 0.8
   .feature-card { flex-direction: column; }
   .feature-media { width: 100%; }
 }
+
+/* Store links on game posts (post editor > Store links). Same look as the footer icons. */
+.store-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.store-link {
+  display: inline-grid;
+  place-items: center;
+  width: 34px; height: 34px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  background: var(--surface-2);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.store-link:hover { color: var(--accent); border-color: var(--accent); }
+.store-link svg { width: 17px; height: 17px; }
+.article-header .store-links { margin-top: 1rem; }
