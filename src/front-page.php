@@ -75,10 +75,6 @@ $hero_cta      = turn_da_page_hero_option( 'hero_show_cta' ) ? turn_da_page_cta(
 $social        = turn_da_page_social_links();
 ?>
 <section class="hero hero--<?php echo esc_attr( turn_da_page_hero_option( 'hero_font' ) ); ?>">
-	<?php if ( has_header_image() ) : ?>
-		<div class="hero-bg" aria-hidden="true"><?php the_header_image_tag( array( 'alt' => '' ) ); ?></div>
-	<?php endif; ?>
-
 	<div class="wrap hero-inner">
 		<?php if ( $hero_logo ) : ?>
 			<div class="hero-logo"><?php echo $hero_logo; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped parts. ?></div>

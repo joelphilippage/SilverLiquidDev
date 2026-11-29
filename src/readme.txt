@@ -66,7 +66,7 @@ No. The theme has no required or bundled plugins.
 == Changelog ==
 
 = 1.2.0 =
-* New front-page hero: full-width gradient banner with the site logo, a heading with an optional gold highlighted line, intro text, and two buttons (scroll to posts, and the call-to-action). Customize > Front Page Hero.
+* New front-page hero: full-width gradient banner (the header image is no longer shown on the front page) with the site logo, a heading with an optional gold highlighted line, intro text, and two buttons (scroll to posts, and the call-to-action). Customize > Front Page Hero.
 * Header: dark or light style, a short line under the site name, and a call-to-action button in the top right (text, page or custom link, icon). Customize > Header.
 * Menu item icons: pick an icon for each item under Appearance > Menus.
 * Bundled the Cinzel font for the hero heading (optional).
