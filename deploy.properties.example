@@ -8,6 +8,7 @@ host=ftp.turndapage.com
 port=
 username=
 # Leave empty to be asked for the password each time you deploy.
+# Not needed when key_file is set.
 password=
 
 # Path to the active theme folder as your FTP account sees it. A path without a
@@ -17,3 +18,7 @@ password=
 #   /wp-content/themes/turn-da-page
 #   /home/<user>/public_html/wp-content/themes/turn-da-page   (typical for sftp)
 remote_path=/public_html/wp-content/themes/turn-da-page
+
+# Optional, sftp only: log in with an SSH private key instead of the password.
+# e.g. key_file=~/.ssh/turndapage_ed25519
+key_file=

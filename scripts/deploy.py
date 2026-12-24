@@ -17,6 +17,7 @@ deploy.properties.example). That file holds a password and is gitignored.
 import argparse
 import ftplib
 import getpass
+import os
 import hashlib
 import json
 import posixpath
@@ -53,7 +54,13 @@ def load_config():
             sys.exit(f"{CONFIG.name}: '{key}' is required")
     default_port = "22" if cfg["protocol"] == "sftp" else "21"
     cfg["port"] = int(cfg.get("port") or default_port)
-    if not cfg.get("password"):
+    if cfg.get("key_file"):
+        cfg["key_file"] = os.path.expanduser(cfg["key_file"])
+        if cfg["protocol"] != "sftp":
+            sys.exit("key_file only works with protocol=sftp")
+        if not os.path.isfile(cfg["key_file"]):
+            sys.exit(f"{CONFIG.name}: key_file not found: {cfg['key_file']}")
+    elif not cfg.get("password"):
         cfg["password"] = getpass.getpass(f"Password for {cfg['username']}@{cfg['host']}: ")
     cfg["remote_path"] = cfg["remote_path"].rstrip("/")
     return cfg
@@ -141,7 +148,11 @@ class SFTPTarget:
         except ImportError:
             sys.exit("SFTP needs the paramiko package. Install it with:  python -m pip install paramiko")
         self.transport = paramiko.Transport((cfg["host"], cfg["port"]))
-        self.transport.connect(username=cfg["username"], password=cfg["password"])
+        if cfg.get("key_file"):
+            key = paramiko.PKey.from_path(cfg["key_file"]) if hasattr(paramiko.PKey, "from_path") else paramiko.Ed25519Key.from_private_key_file(cfg["key_file"])
+            self.transport.connect(username=cfg["username"], pkey=key)
+        else:
+            self.transport.connect(username=cfg["username"], password=cfg["password"])
         self.sftp = paramiko.SFTPClient.from_transport(self.transport)
         self.made = set()
 

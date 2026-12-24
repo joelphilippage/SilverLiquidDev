@@ -5,3 +5,4 @@ dist/
 .claude/
 deploy.properties
 .deploy-state.json
+backups/
